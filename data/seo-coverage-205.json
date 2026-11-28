@@ -1,5 +1,5 @@
 {
-  "consultadoEm": "2026-11-26",
+  "consultadoEm": "2026-11-28",
   "origem": "qf_profissional_cidades + qf_profissionais.especialidades",
   "cidades": [
     {
@@ -1051,6 +1051,7 @@
         "cat_automacao_residencial",
         "cat_diarista",
         "cat_impermeabilizacao",
+        "cat_montador",
         "cat_pedreiro",
         "cat_pintor"
       ]
