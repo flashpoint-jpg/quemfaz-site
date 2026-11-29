@@ -64,6 +64,14 @@ module.exports = function layout(html, services, cities, urlFor, esc) {
       <ul class="directory-trust">${trust.map(t => '<li>' + icon('check') + esc(t) + '</li>').join('')}</ul>
     </div>
   </section>
+  <section class="directory-section" aria-labelledby="directory-local-priorities">
+    <div class="directory-head"><h2 id="directory-local-priorities">Peça orçamento na sua cidade</h2></div>
+    <div class="directory-grid">
+      ${card('/servicos/montador-de-moveis/santo-andre/', 'Montador de móveis em Santo André', 'cabinet', '', 'Guarda-roupas, cômodas e painéis')}
+      ${card('/servicos/diarista/santo-andre/', 'Diarista em Santo André', 'broom', '', 'Faxina em casa ou apartamento')}
+      ${card('/servicos/encanador/sao-bernardo-do-campo/', 'Encanador em São Bernardo do Campo', 'tap', '', 'Vazamentos, descargas e torneiras')}
+    </div>
+  </section>
   <section class="directory-section"><div class="directory-head"><h2>Serviços em destaque</h2><a href="#catalogo">Ver todos os serviços →</a></div><div class="directory-grid">${highlights}</div></section>
   <section class="directory-section"><h2>Explore por categoria</h2><div class="directory-chips">
     ${categories.map(([id, label, glyph]) => chip('#catalogo', label, glyph, ' data-filter="' + id + '"')).join('')}
