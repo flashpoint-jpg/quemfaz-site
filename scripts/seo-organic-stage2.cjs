@@ -11,7 +11,29 @@ const route = slug => '/servicos/' + slug + '/';
 const fileFor = pathname => path.join(out, pathname, 'index.html');
 const escape = value => value.replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
-const sitemap = new Set([...fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
+const sitemapPath = path.join(out, 'sitemap.xml');
+const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+const sitemap = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
+const aboutPath = '/sobre/';
+const editorialDate = '2026-11-29';
+const editorialTeam = {
+  '@type': 'Organization',
+  '@id': origin + aboutPath + '#equipe',
+  name: 'Equipe Quem Faz Serviços',
+  url: origin + aboutPath + '#equipe'
+};
+const editorialSources = new Map([
+  ['diarista/santo-andre', {
+    url: 'https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/misturar-produtos-de-limpeza-nao-e-uma-boa-ideia-e-pode-ser-perigoso',
+    label: 'Anvisa: orientações sobre produtos de limpeza',
+    guidance: 'Combine quais produtos serão usados e siga as instruções do rótulo. A Anvisa orienta evitar misturas, salvo quando o fabricante indicar no rótulo que elas podem ser feitas.'
+  }],
+  ['eletricista/santo-andre', {
+    url: 'https://www.enel.com.br/pt-saopaulo/para-seu-negocio/Dicas_e_Orientacoes.html',
+    label: 'Enel São Paulo: dicas de segurança elétrica',
+    guidance: 'Para manutenção elétrica, peça que o profissional informe sua qualificação e detalhe o que será avaliado na visita. A Enel São Paulo recomenda contratar um profissional habilitado para a manutenção de instalações.'
+  }]
+]);
 const entries = [
   ['diarista/santo-andre', 'Diarista em Santo André', 'faxina residencial',
     'Precisa de faxina em Santo André? Informe os ambientes, o bairro e a data desejada. Publique seu pedido grátis e compare as propostas que receber.',
@@ -199,6 +221,20 @@ for (const [slug, name, intent, description, question, answer, related] of entri
     ? {'@type':'City', name:config.city, containedInPlace:{'@type':'State',name:config.uf}}
     : slug.endsWith('/abc') ? {'@type':'Place',name:'ABC Paulista'} : null;
   Object.assign(webpage, {name,description,mainEntity:{'@id':serviceId}});
+  const source = editorialSources.get(slug);
+  let byline = '';
+  let reference = '';
+  if (source) {
+    Object.assign(webpage, {
+      author: editorialTeam,
+      dateModified: editorialDate,
+      citation: source.url
+    });
+    byline = '<p>Guia da <a href="' + aboutPath + '#equipe">' + editorialTeam.name +
+      '</a>. Atualizado em <time datetime="' + editorialDate + '">29 de novembro de 2026</time>.</p>';
+    reference = '<p>' + escape(source.guidance) + ' <a href="' + escape(source.url) + '">' +
+      escape(source.label) + '</a>.</p>';
+  }
   const trail = breadcrumbs.itemListElement;
   if (trail.at(-1).item !== url) trail.push({'@type':'ListItem',position:trail.length + 1,name,item:url});
   else trail.at(-1).name = name;
@@ -223,8 +259,8 @@ for (const [slug, name, intent, description, question, answer, related] of entri
   html = replace(html, /<script type="application\/ld\+json">[^<]+<\/script>/, '<script type="application/ld+json">' + json(graph) + '</script>', url);
   // Uma única representação schema.org do serviço por URL.
   html = html.replace(/<script type="application\/ld\+json" data-qf-ai-schema>[^<]+<\/script>/, '');
-  html = replace(html, /<article class="seo-content">/, '<article class="seo-content"><section data-qf-seo-etapa="2"><h2>' +
-    escape(question) + '</h2><p>' + escape(answer) + '</p><p><a href="#pedido">Publicar pedido grátis</a></p>'+
+  html = replace(html, /<article class="seo-content">/, '<article class="seo-content"><section data-qf-seo-etapa="2">' + byline + '<h2>' +
+    escape(question) + '</h2><p>' + escape(answer) + '</p>' + reference + '<p><a href="#pedido">Publicar pedido grátis</a></p>' +
     '<h3>Serviços e regiões relacionados</h3>' + relatedLinks(related) + '</section>', url);
   // A folha do conteúdo SEO continua crítica. A folha grande do app só precisa estar
   // aplicada quando o formulário monta; baixá-la em paralelo libera a primeira pintura.
@@ -244,9 +280,22 @@ const discovery = {
 };
 for (const [pathname, slugs] of Object.entries(discovery)) {
   const file = fileFor(pathname);
-  const html = fs.readFileSync(file, 'utf8');
+  let html = fs.readFileSync(file, 'utf8');
+  if (pathname === '/servicos/') {
+    html = replace(html, /<span class="seo-footer-links">/, '$&<a href="' + aboutPath + '">Sobre o Quem Faz</a>', pathname);
+  }
   fs.writeFileSync(file, replace(html, /<article class="seo-content">/, '<article class="seo-content"><section data-qf-seo-etapa="2"><h2>Serviços em destaque</h2>' +
     relatedLinks(slugs) + '</section>', pathname));
+}
+
+const aboutUrl = origin + aboutPath;
+const about = fs.readFileSync(fileFor(aboutPath), 'utf8');
+if (!about.includes('rel="canonical" href="' + aboutUrl + '"')) {
+  throw new Error('Canonical inválida na página Sobre');
+}
+if (!sitemap.has(aboutUrl)) {
+  fs.writeFileSync(sitemapPath, sitemapXml.replace('</urlset>',
+    '  <url><loc>' + aboutUrl + '</loc></url>\n</urlset>'));
 }
 
 console.log('SEO etapa 2: ' + entries.length + ' páginas de contratação e ' + Object.keys(discovery).length + ' catálogos vinculados.');
