@@ -27,6 +27,10 @@ if (fs.existsSync(adminDistPath)) {
 }
 let html=addProfessionalTools(fs.readFileSync(path.join(root,'index.html'),'utf8'), 'index.html');
 html=require('./prepare-plantao-gratuito.cjs')(html);
+const aboutLink = '<a href="/sobre/">Sobre o Quem Faz</a>';
+html = html
+  .replace('<a href="/assets/aprovado/creditos-cidades.txt">Créditos das fotos</a>', aboutLink + '$&')
+  .replace('<a href="./privacidade/">Política de privacidade</a><a href="./excluir-conta/">Excluir conta</a></nav>', aboutLink + '$&');
 // Destaca serviços locais no HTML inicial e na home renderizada pelo aplicativo.
 html = html
   .replace("['Santo André', 'santo-andre-cidade'", "['Eletricista em Santo André', 'santo-andre-cidade'")
