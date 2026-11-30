@@ -1,5 +1,7 @@
 // Integra as ferramentas ao roteador e ao painel de comunicados do QuemFaz.
 module.exports = function addProfessionalTools(html, target) {
+  // As integrações usam âncoras com LF, inclusive quando o HTML vem do Windows.
+  html = html.replace(/\r\n/g, '\n');
   function replace(before, after) {
     if (!html.includes(before)) throw new Error('Integração das ferramentas desatualizada: ' + before.slice(0, 100));
     html = html.replace(before, () => after);
