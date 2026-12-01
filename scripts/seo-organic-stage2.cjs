@@ -16,6 +16,7 @@ const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
 const sitemap = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const aboutPath = '/sobre/';
 const editorialDate = '2026-11-29';
+const editorialDateFormatter = new Intl.DateTimeFormat('pt-BR', { dateStyle:'long', timeZone:'UTC' });
 const editorialTeam = {
   '@type': 'Organization',
   '@id': origin + aboutPath + '#equipe',
@@ -29,6 +30,7 @@ const editorialSources = new Map([
     guidance: 'Combine quais produtos serão usados e siga as instruções do rótulo. A Anvisa orienta evitar misturas, salvo quando o fabricante indicar no rótulo que elas podem ser feitas.'
   }],
   ['eletricista/santo-andre', {
+    dateModified: '2026-12-01',
     url: 'https://www.enel.com.br/pt-saopaulo/para-seu-negocio/Dicas_e_Orientacoes.html',
     label: 'Enel São Paulo: dicas de segurança elétrica',
     guidance: 'Para manutenção elétrica, peça que o profissional informe sua qualificação e detalhe o que será avaliado na visita. A Enel São Paulo recomenda contratar um profissional habilitado para a manutenção de instalações.'
@@ -45,10 +47,10 @@ const entries = [
     'Como pedir orçamento de alvenaria ou reparo',
     'Descreva se é uma parede nova, reboco solto ou acabamento de uma reforma. Indique a metragem aproximada, o bairro em Guarulhos, o acesso para materiais e quem ficará com a retirada do entulho. Peça que a proposta separe material e mão de obra.',
     ['eletricista/guarulhos', 'encanador']],
-  ['eletricista/santo-andre', 'Eletricista em Santo André', 'instalações e reparos',
-    'Procura eletricista em Santo André? Descreva o serviço de tomadas, iluminação ou disjuntores, confirme o CEP e publique seu pedido grátis.',
-    'Tomadas, iluminação e revisão do quadro',
-    'Para uma instalação, diga quantos pontos precisam ser criados ou ajustados. Para um reparo, explique se o defeito é contínuo ou aparece ao ligar um aparelho. Informe o bairro de Santo André e, em condomínio, se existe horário permitido para o serviço.',
+  ['eletricista/santo-andre', 'Eletricista em Santo André', 'peça orçamento',
+    'Peça orçamento de eletricista em Santo André para chuveiro elétrico, tomadas, iluminação ou disjuntor. Informe o CEP e publique seu pedido grátis.',
+    'Como pedir orçamento de eletricista em Santo André',
+    'Para instalar um chuveiro elétrico, informe o modelo e se há um ponto de instalação no local. Para tomadas e luminárias, indique quantas são e em quais cômodos. Se o disjuntor desarma, descreva quando acontece e se afeta um cômodo ou todo o imóvel. Informe o CEP do atendimento e, em condomínio, o horário permitido para o serviço. Ao receber uma proposta, confirme se o valor inclui visita, diagnóstico, materiais e mão de obra.',
     ['eletricista/diadema', 'eletricista/abc', 'montador-de-moveis/santo-andre']],
   ['diarista/guarulhos', 'Diarista em Guarulhos', 'faxina de rotina ou pesada',
     'Procura diarista em Guarulhos? Descreva os cômodos, o tipo de faxina e os materiais disponíveis. Publique seu pedido grátis pelo Quem Faz.',
@@ -225,13 +227,15 @@ for (const [slug, name, intent, description, question, answer, related] of entri
   let byline = '';
   let reference = '';
   if (source) {
+    const dateModified = source.dateModified ?? editorialDate;
     Object.assign(webpage, {
       author: editorialTeam,
-      dateModified: editorialDate,
+      dateModified,
       citation: source.url
     });
     byline = '<p>Guia da <a href="' + aboutPath + '#equipe">' + editorialTeam.name +
-      '</a>. Atualizado em <time datetime="' + editorialDate + '">29 de novembro de 2026</time>.</p>';
+      '</a>. Atualizado em <time datetime="' + dateModified + '">' +
+      editorialDateFormatter.format(new Date(dateModified)) + '</time>.</p>';
     reference = '<p>' + escape(source.guidance) + ' <a href="' + escape(source.url) + '">' +
       escape(source.label) + '</a>.</p>';
   }
