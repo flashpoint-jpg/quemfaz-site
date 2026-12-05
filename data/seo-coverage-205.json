@@ -1,5 +1,5 @@
 {
-  "consultadoEm": "2026-11-28",
+  "consultadoEm": "2026-12-05",
   "origem": "qf_profissional_cidades + qf_profissionais.especialidades",
   "cidades": [
     {
@@ -863,9 +863,11 @@
         "cat_maquina_lavar",
         "cat_marido_aluguel",
         "cat_montador",
+        "cat_pedreiro",
         "cat_pintor",
         "cat_piscineiro",
         "cat_soldador",
+        "cat_telhadista",
         "cat_tv_som"
       ]
     },
