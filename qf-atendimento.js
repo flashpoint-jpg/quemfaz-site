@@ -33,7 +33,9 @@
   function tipoPorOrcamento(a) { return 'tradicional'; }
   function stages(a) {
     const groups=[['Serviço',['servico','aceite_app','detalhes','escopo']],['Local e prazo',a.__cepRequired?['cep','bairro','urgencia']:['cidade','uf','bairro','urgencia']],['Condições',['orcamento_estimado','materiais']],['Confirmar e publicar',['nome','contato','intencao','max_orcamentos','autorizacao']]];
-    return groups.map(([title,keys])=>({title,questions:keys.flatMap(key=>questions(a).filter(q=>q.key===key && !(key==='servico'&&a.__servicePrefilled) && !(a.__problem&&['detalhes','escopo'].includes(key))))}));
+    // Bairro já identificado pelo CEP (campo travado e mostrado na etapa do CEP) não é perguntado de novo.
+    const bairroPeloCep=!!(a.__cepRequired&&a.__cepValidado&&String(a.__bairroCep||'').trim().length>=2&&a.bairro===a.__bairroCep);
+    return groups.map(([title,keys])=>({title,questions:keys.filter(key=>!(key==='bairro'&&bairroPeloCep)).flatMap(key=>questions(a).filter(q=>q.key===key && !(key==='servico'&&a.__servicePrefilled) && !(a.__problem&&['detalhes','escopo'].includes(key))))}));
   }
   function questions(a) {
     const service = norm(a.servico);
