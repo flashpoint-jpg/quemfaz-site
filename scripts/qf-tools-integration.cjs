@@ -8,7 +8,7 @@ module.exports = function addProfessionalTools(html, target) {
   }
   if (target === "index.html") {
     replace("</style>\n<link rel=\"stylesheet\" href=\"/qf-visual-aprovado.css?v=menu-profissionais\">\n</head>\n<body>\n",
-      "</style>\n<link rel=\"stylesheet\" href=\"/qf-visual-aprovado.css?v=menu-profissionais\">\n<link rel=\"stylesheet\" href=\"/qf-ferramentas.css\">\n<script defer src=\"/qf-ferramentas.js\"></script>\n<link rel=\"stylesheet\" href=\"/qf-ferramentas-extra.css\">\n<script defer src=\"/qf-ferramentas-extra.js\"></script>\n</head>\n<body>\n");
+      "</style>\n<link rel=\"stylesheet\" href=\"/qf-visual-aprovado.css?v=menu-profissionais\">\n<link rel=\"stylesheet\" href=\"/qf-ferramentas.css\">\n<script defer src=\"/qf-ferramentas.js\"></script><script defer src=\"/qf-ferramentas-extra.js\"></script>\n</head>\n<body>\n");
     replace("    ],\n    profissional: [\n      // V11.16.20: quatro destinos principais no celular. Avisos ficam no sino do topo.\n      { id: 'home', label: 'Início', icon: 'home', route: '/profissional/home' },\n      { id: 'servicos', label: 'Pedidos', icon: 'clipboard', route: '/profissional/servicos' },\n",
       "    ],\n    profissional: [\n      { id: 'home', label: 'Início', icon: 'home', route: '/profissional/home' },\n      { id: 'servicos', label: 'Pedidos', icon: 'clipboard', route: '/profissional/servicos' },\n");
     replace("      { id: 'home', label: 'Início', icon: 'home', route: '/profissional/home' },\n      { id: 'servicos', label: 'Pedidos', icon: 'clipboard', route: '/profissional/servicos' },\n      { id: 'carteira', label: 'Carteira', icon: 'wallet', route: '/profissional/carteira' },\n      { id: 'perfil', label: 'Perfil', icon: 'user', route: '/profissional/perfil' },\n",
