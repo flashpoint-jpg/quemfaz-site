@@ -302,4 +302,70 @@ if (!sitemap.has(aboutUrl)) {
     '  <url><loc>' + aboutUrl + '</loc></url>\n</urlset>'));
 }
 
+
+/* Ajuste de snippets após a auditoria do Search Console: títulos curtos e descrições claras. */
+const searchSnippetFixes = {
+  '/para-profissionais/limpeza-de-sofa/': {
+    title: 'Cadastro de profissional de limpeza de sofá | Quem Faz',
+    description: 'Trabalha com limpeza de sofá? Cadastre seu perfil no Quem Faz e consulte oportunidades conforme a cidade e a disponibilidade local.'
+  },
+  '/servicos/eletricista/': { title: 'Eletricista: instalações e reparos | Quem Faz' },
+  '/servicos/eletricista/guarulhos/': { title: 'Eletricista em Guarulhos | Reparos e instalações' },
+  '/servicos/encanador/': { title: 'Encanador: vazamentos e reparos | Quem Faz' },
+  '/servicos/montador-de-moveis/': { title: 'Montador de móveis | Montagem e desmontagem' },
+  '/servicos/limpeza-de-estofados-e-tapetes/': { title: 'Limpeza de estofados, sofás e tapetes | Quem Faz' },
+  '/servicos/limpeza-de-estofados-e-tapetes/abc/': { title: 'Limpeza de estofados no ABC Paulista | Quem Faz' },
+  '/servicos/eletricista/abc/': { title: 'Eletricista no ABC Paulista | Reparos e instalações' },
+  '/servicos/encanador/abc/': { title: 'Encanador no ABC Paulista | Vazamentos e reparos' },
+  '/servicos/pintor/abc/': { title: 'Pintor no ABC Paulista | Casas e apartamentos' },
+  '/servicos/marido-de-aluguel/abc/': { title: 'Marido de aluguel no ABC | Pequenos reparos' },
+  '/servicos/montador-de-moveis/abc/': { title: 'Montador de móveis no ABC Paulista | Quem Faz' },
+  '/servicos/montador-de-moveis/sao-bernardo-do-campo/': { title: 'Montador de móveis em São Bernardo do Campo | Quem Faz' },
+  '/servicos/limpeza-de-sofa/santo-andre/': { title: 'Limpeza de sofá em Santo André | Higienização' },
+  '/servicos/limpeza-de-sofa/sao-bernardo-do-campo/': { title: 'Limpeza de sofá em São Bernardo do Campo | Quem Faz' },
+  '/servicos/limpeza-de-sofa/sao-paulo/': { title: 'Limpeza de sofá em São Paulo | Higienização' },
+  '/para-profissionais/': {
+    description: 'Cadastre seu perfil no Quem Faz e consulte oportunidades para sua especialidade. A disponibilidade varia por cidade e serviço.'
+  },
+  '/servicos/encanador/maua/': {
+    description: 'Precisa de encanador em Mauá? Descreva vazamentos, entupimentos ou instalações, informe o CEP e publique seu pedido grátis.'
+  },
+  '/servicos/pintor/': {
+    description: 'Peça orçamento para pintura interna, externa ou preparação de paredes. Informe o imóvel e o CEP para publicar um pedido grátis.'
+  },
+  '/servicos/baba/': {
+    description: 'Procura babá na sua região? Informe a idade da criança, a rotina de cuidados e os horários para publicar seu pedido grátis.'
+  }
+};
+for (const [pathname, fix] of Object.entries(searchSnippetFixes)) {
+  const file = fileFor(pathname);
+  let html = fs.readFileSync(file, 'utf8');
+  if (fix.title) {
+    if (fix.title.length > 65) throw new Error('Título SEO longo demais: ' + pathname);
+    html = replace(html, /<title>[^<]+<\/title>/, '<title>' + escape(fix.title) + '</title>', pathname);
+    const ogTitle = /(<meta property="og:title" content=")[^"]*(">)/
+    if (ogTitle.test(html)) html = html.replace(ogTitle, (_, start, end) => start + escape(fix.title) + end);
+  }
+  if (fix.description) {
+    if (fix.description.length > 160) throw new Error('Descrição SEO longa demais: ' + pathname);
+    html = replace(html, /(<meta name="description" content=")[^"]*(">)/, (_, start, end) => start + escape(fix.description) + end, pathname);
+    const ogDescription = /(<meta property="og:description" content=")[^"]*(">)/
+    if (ogDescription.test(html)) html = html.replace(ogDescription, (_, start, end) => start + escape(fix.description) + end);
+  }
+  const schemaMatch = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+  if (schemaMatch && (fix.title || fix.description)) {
+    const data = JSON.parse(schemaMatch[1]);
+    const nodes = Array.isArray(data) ? data : Array.isArray(data['@graph']) ? data['@graph'] : [data];
+    for (const node of nodes) {
+      const type = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+      if (type.includes('WebPage')) {
+        if (fix.title) node.name = fix.title;
+        if (fix.description) node.description = fix.description;
+      }
+    }
+    html = html.replace(schemaMatch[0], '<script type="application/ld+json">' + json(data) + '</script>');
+  }
+  fs.writeFileSync(file, html);
+}
+
 console.log('SEO etapa 2: ' + entries.length + ' páginas de contratação e ' + Object.keys(discovery).length + ' catálogos vinculados.');
