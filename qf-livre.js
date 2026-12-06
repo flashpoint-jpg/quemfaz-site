@@ -499,6 +499,23 @@
     '#cadastro-prof-form [data-step="5"] .qf-step__nav{position:static!important;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:12px;display:flex;flex-direction:row!important;justify-content:flex-start;box-shadow:none;border:0}',
     '#cadastro-prof-form [data-step="5"] .qf-step__nav button[data-step-back]{flex:0 0 auto;width:auto;min-height:44px}',
     '#cadastro-prof-form [data-step="5"] .qf-step__nav [data-cad-criar]{display:none!important}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-dica{font-size:14px;color:#526478;margin:0}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-lista{display:grid;gap:9px}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border:1.5px solid #d9e2ef;border-radius:14px;cursor:pointer}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-row--on{border-color:#1769d5;background:#eef5ff}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-row input{position:absolute;opacity:0;pointer-events:none}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-rd{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid #b8c6db;box-sizing:border-box}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-row--on .qf-opt-rd{border:7px solid #1769d5}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-row:has(input:focus-visible){outline:3px solid #123c74;outline-offset:2px}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-txt{display:grid;gap:2px;min-width:0;flex:1}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-txt b{font-size:16px;color:#13335d}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-txt small{font-size:13px;color:#475569}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-txt .qf-plan-help-button{min-height:32px;padding:2px 0}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-pr{text-align:right;flex:none}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-pr b{display:block;font-size:17px;color:#13335d;white-space:nowrap}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-pr small{font-size:12px;color:#475569}',
+    '#cadastro-prof-form [data-step="5"] .qf-opt-main{background:#1769d5!important}',
+    '#cadastro-prof-form [data-step="5"] .qf-cad-ferramentas details>summary{font-weight:800;cursor:pointer;color:#13335d;padding:6px 0}',
     '@media(max-width:390px){#cadastro-prof-form [data-step="5"] .qf-options-card{padding:16px 13px 14px}#cadastro-prof-form [data-step="5"] .qf-options-name{font-size:18px}#cadastro-prof-form [data-step="5"] .qf-options-price{font-size:25px}#cadastro-prof-form [data-step="5"] .qf-options-button{font-size:14px}}'
   ].join('\n');
   function mount() {
@@ -527,7 +544,8 @@
     if (trial && trial.closest('label')) trial.closest('label').classList.add('qf-options-original');
     const courtesy = step.querySelector('[name="cortesiaLivre"]');
     if (courtesy && courtesy.closest('label')) courtesy.closest('label').classList.add('qf-options-original');
-    const notes = Array.from(step.children).filter(node => node.tagName === 'P' && node.textContent.includes('Avulso: R$ 14,99'));
+    const notes = Array.from(step.children).filter(node => node.tagName === 'P' && (node.textContent.includes('Avulso: R$ 14,99')||node.textContent.startsWith('Compare: Básico')));
+    step.querySelector('.qf-cad-planos__chamada')?.classList.add('qf-options-original');
     notes.forEach(node => node.classList.add('qf-options-original'));
     const ui = document.createElement('div');
     ui.className = 'qf-options-final';
@@ -539,20 +557,34 @@
       {id:'pro_v2',badge:'PLANO PRO',nome:'Pro',preco:'R$ 79,90',periodo:'30 dias',detail:'25 desbloqueios durante 30 dias',info:'Custo médio de R$ 3,20 por desbloqueio ao usar os 25. Sem comissão e sem taxa extra.',botao:'Ativar Pro'},
       {id:'completo_v2',badge:'MENSAL COMPLETO',nome:'Mensal completo',preco:'R$ 149,90',periodo:'30 dias',detail:'Até 100 desbloqueios durante 30 dias',info:'Custo médio a partir de R$ 1,50 por desbloqueio ao usar até 100. Sem comissão e sem taxa extra.',botao:'Ativar Completo'}
     ];
-    ui.innerHTML=cards.map(p=>'<section class="qf-options-card qf-options-card--'+p.id+'">'+
-      '<span class="qf-options-badge">'+p.badge+'</span>'+
-      '<div class="qf-options-top"><span class="qf-options-icon" aria-hidden="true">✓</span><div class="qf-options-headings"><h3 class="qf-options-name">'+p.nome+'</h3>'+
-      '<div class="qf-options-price">'+p.preco+' <small>/ '+p.periodo+'</small></div></div></div>'+
-      '<ul class="qf-options-list"><li>'+p.detail+'</li></ul>'+
-      '<p class="qf-options-note">'+p.info+'</p>'+
-      window.QFLivre.planHelpButton(p.id)+
-      '<button class="qf-options-button" type="button" data-qf-opcao="'+p.id+'">'+p.botao+'</button></section>').join('');
+    const resumo={avulso:'Crédito para testar · sem mensalidade',basico_v2:'10 desbloqueios · R$ 3,99 cada',livre_24h:'20 desbloqueios + plantão de urgentes',pro_v2:'25 desbloqueios · R$ 3,20 cada',completo_v2:'100 desbloqueios · R$ 1,50 cada'};
+    const periodoCurto={avulso:'1ª recarga'};
+    ui.innerHTML='<p class="qf-opt-dica">Toque no plano e veja "Como funciona" em cada um. Sem comissão sobre serviço fechado.</p><div class="qf-opt-lista" role="radiogroup" aria-label="Planos">'+cards.map(p=>'<label class="qf-opt-row'+(p.id==='avulso'?' qf-opt-row--on':'')+'" data-qf-row="'+p.id+'">'+
+      '<input type="radio" name="qfOpcaoVisual" value="'+p.id+'"'+(p.id==='avulso'?' checked':'')+'>'+
+      '<span class="qf-opt-rd" aria-hidden="true"></span>'+
+      '<span class="qf-opt-txt"><b>'+p.nome+'</b><small>'+resumo[p.id]+'</small>'+window.QFLivre.planHelpButton(p.id)+'</span>'+
+      '<span class="qf-opt-pr"><b>'+p.preco+'</b><small>'+(periodoCurto[p.id]||p.periodo)+'</small></span></label>').join('')+'</div>'+
+      '<button class="qf-options-button qf-opt-main" type="button" data-qf-opcao="avulso">Pagar Avulso · R$ 14,99</button>';
+    ui.addEventListener('change',function(e){
+      const r=e.target.closest('input[name="qfOpcaoVisual"]');if(!r)return;
+      const c=cards.find(x=>x.id===r.value),m=ui.querySelector('.qf-opt-main');
+      ui.querySelectorAll('.qf-opt-row').forEach(row=>row.classList.toggle('qf-opt-row--on',row.dataset.qfRow===r.value));
+      if(c&&m){m.dataset.qfOpcao=c.id;m.textContent=(c.id==='avulso'?'Pagar ':'Ativar ')+c.nome+' · '+c.preco;}
+    });
     const plantao = step.querySelector('[data-cad-plantao-card]');
     if (plantao) {
       plantao.querySelector('[data-cad-plantao]').insertAdjacentHTML('beforebegin', window.QFLivre.planHelpButton('plantao_gratis'));
       ui.append(plantao);
     }
     list.parentNode.insertBefore(ui, list);
+    const ferr=step.querySelector('.qf-cad-ferramentas');
+    if(ferr&&!ferr.querySelector('details')){
+      const det=document.createElement('details'),sm=document.createElement('summary');sm.textContent='Conta grátis: ferramentas incluídas';det.append(sm);
+      const keep=['H2','BUTTON'];
+      Array.from(ferr.children).filter(n=>!keep.includes(n.tagName)&&!n.classList.contains('qf-plan-help-button')).forEach(n=>det.append(n));
+      ferr.querySelector('h2')?.after(det);
+      const h=ferr.querySelector('h2');if(h)h.textContent='Ainda não quer pagar?';
+    }
     step.querySelector('[data-cad-explorar]')?.insertAdjacentHTML('beforebegin',window.QFLivre.planHelpButton('gratis'));
     // O Avulso é a opção inicial, mas também exige Pix de R$ 14,99 confirmado.
     const avulsoDefault = form.querySelector('[name="planoEscolhido"][value="avulso"]');
