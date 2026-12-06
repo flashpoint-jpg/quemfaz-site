@@ -124,7 +124,7 @@
         const response=await root.fetch('https://brasilapi.com.br/api/cep/v1/'+cep);
         if(response.ok){
           const fallback=await response.json();
-          data={localidade:fallback.city,uf:fallback.state,bairro:fallback.neighborhood};
+          data={localidade:fallback.city,uf:fallback.state,bairro:fallback.neighborhood,logradouro:fallback.street};
         }else if(response.status===404)throw Error('CEP não encontrado. Confira os 8 números.');
       }catch(e){if(e.message==='CEP não encontrado. Confira os 8 números.')throw e;}
     }
@@ -132,8 +132,11 @@
     if(data.erro===true||data.erro==='true')throw Error('CEP não encontrado. Confira os 8 números.');
     const cidade=String(data.localidade||'').trim(),uf=String(data.uf||'').trim().toUpperCase(),bairro=String(data.bairro||'').trim();
     if(!cidade||!/^([A-Z]{2})$/.test(uf))throw Error('Este CEP não retornou cidade e estado. Confira os dados.');
-    return {cep,cidade,uf,bairro};
+    const rua=String(data.logradouro||'').trim();
+    return rua?{cep,cidade,uf,bairro,rua}:{cep,cidade,uf,bairro};
   }
+  // Endereço mostrado ao próprio cliente para conferir o CEP. A rua não entra no pedido publicado.
+  function enderecoCep(a){return [a.__ruaCep,a.bairro&&a.__bairroCep?a.__bairroCep:'',a.cidade+' / '+a.uf].filter(Boolean).join(' · ');}
   function validAll(a) { for (const q of questions(a)) {const e=validate(q,a[q.key],a);if(e) return e;} return ''; }
   function payload(a,id,categoria) {
     const error=validAll(a); if(error) throw Error(error);
@@ -278,7 +281,7 @@
       const input=q.consent
         ? '<label class="card" style="display:flex;align-items:flex-start;gap:12px;padding:16px;cursor:pointer;border:1.5px solid #1769d5;border-radius:14px"><input id="'+id+'" type="checkbox" value="sim" '+(value==='sim'?'checked ':'')+'style="width:22px;height:22px;min-width:22px;margin:2px 0 0;accent-color:#1769d5"><span>'+(requiresInstalledApp()?'Li e concordo. Entendo que preciso instalar e abrir o <strong>Quem Faz</strong> para conversar com profissionais e acompanhar meu pedido.':'Li e concordo em receber contatos dos profissionais e acompanhar meu pedido pelo <strong>Quem Faz</strong> neste navegador.')+'</span></label>'
         : q.key==='uf' ? '<select class="input" id="'+id+'" required><option value="">Selecione o estado</option>'+('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')).map(uf=>'<option value="'+uf+'"'+(uf===value?' selected':'')+'>'+uf+'</option>').join('')+'</select>' : q.choices ? '<div class="stack--sm" role="radiogroup" aria-label="'+esc(q.label)+'">'+q.choices.map(c=>'<label class="card" style="display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;border:1px solid var(--border,#d9e2ef);border-radius:12px"><input type="radio" name="'+id+'" value="'+esc(c[0])+'"'+(c[0]===value?' checked':'')+' required style="width:20px;height:20px;accent-color:#1769d5"><span>'+esc(c[1])+'</span></label>').join('')+'</div>' : q.multiline ? '<textarea class="input" id="'+id+'" maxlength="2000" rows="2" required>'+esc(value)+'</textarea>' : '<input class="input" id="'+id+'" type="'+(q.type||'text')+'" maxlength="2000" autocomplete="'+(q.autocomplete||'off')+'" '+(q.catalog?'list="at-services"':'')+' value="'+esc(value)+'"'+disabled+' required>'+(q.catalog?'<datalist id="at-services">'+root.DB.categories().filter(c=>c.id!=='cat_outros').map(c=>'<option value="'+esc(c.nome)+'"></option>').join('')+'</datalist>':'');
-      return '<div class="stack--sm" style="min-width:0"><label class="text--strong" for="'+id+'">'+esc(q.label)+'</label>'+input+(q.key==='cep'?'<p class="text--sm" style="color:#475569;margin:0">Consultamos o CEP para confirmar cidade e estado. O número da residência não é solicitado nem divulgado.</p>':q.key==='bairro'&&a.__cepValidado?'<p class="text--sm" style="color:#475569;margin:0">Local confirmado: '+esc(a.cidade)+' / '+esc(a.uf)+(a.__bairroCep?' · bairro identificado pelo CEP':' · informe seu bairro')+'</p>':'')+'<p class="text--sm" role="alert" data-error="'+q.key+'"></p></div>';
+      return '<div class="stack--sm" style="min-width:0"><label class="text--strong" for="'+id+'">'+esc(q.label)+'</label>'+input+(q.key==='cep'?'<p class="text--sm" style="color:#475569;margin:0">Consultamos o CEP para confirmar cidade e estado. O número da residência não é solicitado nem divulgado.</p><div data-cep-endereco role="status" aria-live="polite" style="'+(a.__cepValidado?'':'display:none;')+'padding:12px 14px;border-radius:12px;background:#eef5ff;border:1.5px solid #bed3f5;color:#07162F;font-weight:700;line-height:1.45">'+(a.__cepValidado?'📍 '+esc(enderecoCep(a)):'')+'</div>':q.key==='bairro'&&a.__cepValidado?'<p class="text--sm" style="color:#475569;margin:0">Local confirmado: '+esc(a.cidade)+' / '+esc(a.uf)+(a.__bairroCep?' · bairro identificado pelo CEP':' · informe seu bairro')+'</p>':'')+'<p class="text--sm" role="alert" data-error="'+q.key+'"></p></div>';
     };
     const read=()=>{for(const q of stages(a)[step].questions){const el=q.key==='uf'?area.querySelector('#at-'+q.key):(q.choices?area.querySelector('input[name="at-'+q.key+'"]:checked'):area.querySelector('#at-'+q.key));if(el)a[q.key]=q.consent?(el.checked?'sim':'nao'):(q.key==='uf'?el.value.trim().toUpperCase():el.value.trim());}
       // Orçamento presencial é uma opção extra dentro da pergunta de materiais:
@@ -317,15 +320,15 @@
         lookup=(async()=>{
           const loc=await consultarCep(digits);
           if(cep.value.replace(/\D/g,'')!==digits)throw Error('O CEP mudou. Confirme o novo CEP antes de publicar.');
-          a.cep=loc.cep;a.__cepValidado=loc.cep;a.cidade=loc.cidade;a.uf=loc.uf;a.__bairroCep=loc.bairro;a.bairro=loc.bairro||a.bairro||'';
+          a.cep=loc.cep;a.__cepValidado=loc.cep;a.cidade=loc.cidade;a.uf=loc.uf;a.__bairroCep=loc.bairro;a.bairro=loc.bairro||a.bairro||'';a.__ruaCep=loc.rua||'';
           cityField.value=loc.cidade+' / '+loc.uf;
           area.querySelector('#at-bairro').value=a.bairro;
           area.querySelector('#at-bairro').readOnly=!!loc.bairro;
-          status.textContent='Local confirmado: '+loc.cidade+' / '+loc.uf;
+          status.textContent='Local confirmado: '+enderecoCep(a);
         })();
         try{await lookup;}catch(e){status.textContent=e.message;throw e;}finally{lookup=null;}
       };
-      if(a.__cepValidado){cityField.value=a.cidade+' / '+a.uf;area.querySelector('#at-bairro').readOnly=!!a.__bairroCep;status.textContent='Local confirmado: '+a.cidade+' / '+a.uf;}
+      if(a.__cepValidado){cityField.value=a.cidade+' / '+a.uf;area.querySelector('#at-bairro').readOnly=!!a.__bairroCep;status.textContent='Local confirmado: '+enderecoCep(a);}
       cep.addEventListener('blur',()=>{if(cep.value.replace(/\D/g,'').length===8)locate().catch(()=>{});});
       form.addEventListener('input',()=>{readCompact();track('form_start',null,true);});
       area.querySelector('#at-max_orcamentos').addEventListener('change',e=>area.querySelector('[data-landing-max]').textContent=e.target.value);
@@ -372,6 +375,31 @@
           b.setAttribute('aria-checked',active?'true':'false');
         });
       });
+      const cepInput=active.key==='cep'?area.querySelector('#at-cep'):null;
+      if(cepInput){
+        const box=area.querySelector('[data-cep-endereco]');
+        const mostrar=texto=>{box.textContent=texto;box.style.display=texto?'':'none';};
+        let consultando='';
+        const buscar=async()=>{
+          const digits=cepInput.value.replace(/\D/g,'');
+          if(a.__cepValidado&&a.__cepValidado===digits)return;
+          if(a.__cepValidado){delete a.__cepValidado;delete a.__bairroCep;delete a.__ruaCep;a.cidade='';a.uf='';a.bairro='';}
+          if(digits.length!==8){consultando='';mostrar('');return;}
+          if(consultando===digits)return;
+          consultando=digits;area.querySelector('[data-error=cep]').textContent='';mostrar('Buscando endereço…');
+          try{
+            const loc=await consultarCep(digits);
+            if(!cepInput.isConnected||cepInput.value.replace(/\D/g,'')!==digits)return;
+            a.cep=loc.cep;a.__cepValidado=loc.cep;a.cidade=loc.cidade;a.uf=loc.uf;a.bairro=loc.bairro;a.__bairroCep=loc.bairro;a.__ruaCep=loc.rua||'';
+            mostrar('📍 '+enderecoCep(a));
+          }catch(err){
+            if(!cepInput.isConnected||cepInput.value.replace(/\D/g,'')!==digits)return;
+            consultando='';mostrar('');area.querySelector('[data-error=cep]').textContent=err.message;
+          }
+        };
+        cepInput.addEventListener('input',buscar);
+        buscar();
+      }
       area.querySelector('form').onsubmit=async e=>{
         e.preventDefault();if(busy)return;track('form_start',null,true);area.querySelectorAll('[role="alert"]').forEach(el=>el.textContent='');read();
         if(active.key==='cep'){
@@ -383,7 +411,7 @@
             try{
               const loc=await consultarCep(digits);
               // Nunca manter cidade/bairro da consulta anterior após mudar o CEP.
-              a.cep=loc.cep;a.__cepValidado=loc.cep;a.cidade=loc.cidade;a.uf=loc.uf;a.bairro=loc.bairro;a.__bairroCep=loc.bairro;
+              a.cep=loc.cep;a.__cepValidado=loc.cep;a.cidade=loc.cidade;a.uf=loc.uf;a.bairro=loc.bairro;a.__bairroCep=loc.bairro;a.__ruaCep=loc.rua||'';
             }catch(err){error.textContent=err.message;return;}
             finally{busy=false;if(submit.isConnected){submit.disabled=false;submit.textContent='Continuar';}}
           }
