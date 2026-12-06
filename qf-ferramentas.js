@@ -171,17 +171,26 @@
       ['/agenda', 'Agenda', 'Organize os serviços de hoje e da semana.', 'calendar'],
       ['/orcamentos', 'Orçamentos', 'Crie propostas e envie por mensagem.', 'quote'],
       ['/pix', 'Cobrar por Pix', 'Receba direto na sua própria chave.', 'pix'],
-      ['/recibos', 'Recibos', 'Consulte pagamentos que você confirmou.', 'receipt']
+      ['/recibos', 'Recibos', 'Consulte pagamentos que você confirmou.', 'receipt'],
+      ['/checklist', 'Checklist do serviço', 'Organize etapas e marque o que concluiu.', 'checklist'],
+      ['/calculadora', 'Calculadora de preço', 'Some mão de obra, materiais e deslocamento.', 'calculator'],
+      ['/gastos', 'Gastos do serviço', 'Anote despesas e veja o total.', 'wallet'],
+      ['/lembretes', 'Lembretes rápidos', 'Guarde retornos e visitas importantes.', 'bell']
     ];
     const icons = {
       calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 7h3m3 0h3"/>',
       quote: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
       pix: '<path d="M12 2l10 10-10 10L2 12 12 2zm-9 10h4l3 3a3 3 0 0 0 4 0l3-3h4M7 12l3-3a3 3 0 0 1 4 0l3 3"/>',
-      receipt: '<path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3zm4 5h6m-6 4h6"/>'
+      receipt: '<path d="M5 3h14v18l-3-2-4 2-3 2V3zm4 5h6m-6 4h6"/>',
+      checklist: '<path d="m4 7 2 2 4-4M12 7h8M4 17l2 2 4-4m2 2h8"/>',
+      calculator: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/>',
+      wallet: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18m-5 5h2"/>',
+      bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/>'
     };
-    paint(root, '<div class="qf-tools-intro"><span class="qf-tools-free">100% grátis</span><p>Organize o seu trabalho e atenda seus próprios clientes, mesmo quando não houver pedidos novos.</p></div><div class="qf-tools-grid">' + cards.map(([path, title, detail, icon]) =>
+    paint(root, '<div class="qf-tools-dashboard-head"><div class="qf-tools-intro"><span class="qf-tools-free">100% grátis</span><p>Organize seu trabalho e atenda seus próprios clientes, mesmo sem pedidos novos.</p></div><div class="qf-tools-bell-wrap"><button class="qf-tools-bell" type="button" data-tools-action="new-tools" aria-label="Novas ferramentas disponíveis" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><span>Novidades</span><b>1</b></button><div class="qf-tools-notice" data-tools-notice hidden><strong>Novas ferramentas disponíveis</strong><p>Checklist, calculadora de preço, gastos e lembretes para ajudar na sua rotina.</p></div></div></div><div class="qf-tools-grid">' + cards.map(([path, title, detail, icon]) =>
       '<button type="button" class="qf-tools-card qf-tools-entry" data-nav="' + base + path + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' + icons[icon] +
       '</svg><strong>' + title + '</strong><span>' + detail + '</span></button>').join('') + '</div>');
+    click(root, 'new-tools', event => { const notice=root.querySelector('[data-tools-notice]'); const opened=notice.hidden; notice.hidden=!opened; event.currentTarget.setAttribute('aria-expanded',String(opened)); });
   }
   async function agenda(root, weekly) {
     const [from, to] = weekly ? week() : [today(), today()];
@@ -438,7 +447,7 @@
       global.QFAvisoGeral.show({
         id: 'ferramentas-profissional',
         titulo: 'Nova ferramenta para o seu dia a dia',
-        mensagem: 'Agende serviços, envie orçamentos, cobre com seu Pix e gere recibos. Tudo grátis, inclusive para seus próprios clientes.',
+        mensagem: 'Agora você também pode usar checklist, calculadora de preço, controle de gastos e lembretes rápidos. Sem fotos ou anexos.',
         tools: true
       });
     } catch (_) { /* Uma nova abertura tenta consultar de novo. */ }
@@ -446,7 +455,7 @@
   }
   async function noticeClick() {
     await rpc('notice', { p_action: 'experimentar' });
-    global.navigate(base + '/agenda');
+    global.navigate(base + '/checklist');
   }
 
   global.QFTools = { shell, mount, showNotice, noticeClick, validation: { cents, phone, key, pixCode } };
