@@ -1,5 +1,5 @@
 {
-  "consultadoEm": "2026-12-05",
+  "consultadoEm": "2026-12-08",
   "origem": "qf_profissional_cidades + qf_profissionais.especialidades",
   "cidades": [
     {
@@ -1307,6 +1307,7 @@
         "cat_custom_pedreiros_59p4p2",
         "cat_custom_pintor_e_decorador_eq8bbr",
         "cat_custom_pintor_residencial_ssivpc",
+        "cat_custom_pintura_ku5m6q",
         "cat_custom_pinturas_residencial_e_comercial_1m7alam",
         "cat_custom_refrigeracao_2cksun",
         "cat_custom_reparo_em_drywall_1u9p2wr",
