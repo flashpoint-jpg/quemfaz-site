@@ -15,6 +15,16 @@ for (const name of fs.readdirSync(root)) {
   if (skip.has(name) || (name.startsWith('.') && name !== '.well-known')) continue;
   fs.cpSync(path.join(root,name),path.join(out,name),{recursive:true});
 }
+// Vincula a medição ao fluxo web da propriedade GA4 configurada na hospedagem.
+const ga4MeasurementId = (process.env.QF_GA4_MEASUREMENT_ID || '').trim();
+if (ga4MeasurementId) {
+  if (!/^G-[A-Z0-9]{4,20}$/.test(ga4MeasurementId)) throw Error('QF_GA4_MEASUREMENT_ID inválido');
+  const trackingPath = path.join(out, 'qf-conversao.js');
+  const tracking = fs.readFileSync(trackingPath, 'utf8');
+  const ga4Default = "ga4: ''";
+  if (!tracking.includes(ga4Default)) throw Error('Configuração padrão de GA4 ausente');
+  fs.writeFileSync(trackingPath, tracking.replace(ga4Default, 'ga4: ' + JSON.stringify(ga4MeasurementId)));
+}
 // Renova os arquivos do painel admin no navegador após a atualização financeira.
 const adminDistPath = path.join(out, 'admin.html');
 if (fs.existsSync(adminDistPath)) {
@@ -27,6 +37,11 @@ if (fs.existsSync(adminDistPath)) {
 }
 let html=addProfessionalTools(fs.readFileSync(path.join(root,'index.html'),'utf8'), 'index.html');
 html=require('./prepare-plantao-gratuito.cjs')(html);
+// Torna o WhatsApp já usado nos formulários acessível no menu da página inicial.
+const homeContact = '<a href="https://wa.me/5535998845703" target="_blank" rel="noopener noreferrer" aria-label="Contato da Quem Faz pelo WhatsApp (abre nova aba)">Contato</a>';
+const homeMenuContactAnchor = '<button type="button" data-desk-go="qf-sec-como">Como funciona</button>';
+html = html.replaceAll(homeMenuContactAnchor, homeMenuContactAnchor + homeContact)
+  .replace('<button type="button" data-support-open>Ajuda</button><button type="button" data-nav="/como-funciona">', homeContact + '<button type="button" data-support-open>Ajuda pelo site</button><button type="button" data-nav="/como-funciona">');
 const aboutLink = '<a href="/sobre/">Sobre o Quem Faz</a>';
 html = html
   .replace('<a href="/assets/aprovado/creditos-cidades.txt">Créditos das fotos</a>', aboutLink + '$&')
