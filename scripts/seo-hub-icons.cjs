@@ -73,14 +73,14 @@ const cityBlocks = cities.map(c => {
     .map(s => '<li><a href="/servicos/' + s.slug + '/' + c.slug + '/">' + esc(s.nome) + '</a></li>').join('');
   return items ? '<h3>' + esc(c.nome) + ' - ' + c.uf + '</h3><ul class="g">' + items + '</ul>' : '';
 }).join('');
-const desc = 'Encontre eletricista, encanador, montador, diarista e mais de 60 serviços perto de você. Peça grátis no Quem Faz e receba contatos de profissionais da sua região.';
+const desc = 'Eletricista, diarista, encanador, pintor e pedreiro perto de você. Peça grátis, sem cadastro obrigatório, e receba até 4 contatos de profissionais.';
 const schema = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Serviços do Quem Faz', url: domain + '/servicos/', description: desc,
   isPartOf: { '@type': 'WebSite', name: 'Quem Faz', url: domain + '/' },
   publisher: { '@type': 'Organization', name: 'Quem Faz', url: domain + '/', logo: domain + '/quemfaz.png' }
 };
 const hub = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-  '<title>Profissionais perto de você: todos os serviços | Quem Faz</title><meta name="description" content="' + esc(desc) + '">' +
+  '<title>Encontre eletricista, diarista, encanador e mais — orçamento grátis | Quem Faz</title><meta name="description" content="' + esc(desc) + '">' +
   '<link rel="canonical" href="' + domain + '/servicos/"><meta name="robots" content="index,follow">' + ICON_TAGS +
   '<script type="application/ld+json">' + JSON.stringify(schema) + '</' + 'script>' +
   '<style>body{font-family:Arial,sans-serif;margin:0;background:#f6f8fb;color:#0b1d3a}.w{max-width:860px;margin:auto;padding:38px 22px}.b{font-weight:800;font-size:24px}.o{color:#f97316}h1{font-size:36px;line-height:1.12;margin:34px 0 14px}h2{margin-top:34px}p,li{font-size:17px;line-height:1.65}a{color:#1458cc}.g{columns:2;padding-left:18px}@media(min-width:700px){.g{columns:3}}.cta{display:inline-block;margin:12px 0 18px;padding:16px 22px;border-radius:12px;background:#f97316;color:#fff;text-decoration:none;font-weight:800}</style></head>' +
