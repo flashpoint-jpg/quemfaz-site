@@ -37,8 +37,8 @@ const editorialSources = new Map([
   }]
 ]);
 const entries = [
-  ['diarista/santo-andre', 'Diarista em Santo André', 'faxina residencial',
-    'Precisa de faxina em Santo André? Informe os ambientes, o bairro e a data desejada. Publique seu pedido grátis e compare as propostas que receber.',
+  ['diarista/santo-andre', 'Diarista em Santo André', 'faxina residencial — publique grátis e compare propostas',
+    'Diarista em Santo André: informe os cômodos e a faxina residencial e publique grátis. Compare propostas de até 4 profissionais, com contato protegido.',
     'Faxina regular em casa ou apartamento',
     'Se você precisa de uma diária recorrente, indique a frequência e os ambientes prioritários. Para uma primeira faxina, descreva o estado do imóvel e se espera limpeza interna de armários ou apenas superfícies. Em prédios, indique se a portaria exige cadastro prévio.',
     ['diarista/guarulhos', 'limpeza-de-sofa/santo-andre']],
@@ -47,8 +47,8 @@ const entries = [
     'Como pedir orçamento de alvenaria ou reparo',
     'Descreva se é uma parede nova, reboco solto ou acabamento de uma reforma. Indique a metragem aproximada, o bairro em Guarulhos, o acesso para materiais e quem ficará com a retirada do entulho. Peça que a proposta separe material e mão de obra.',
     ['eletricista/guarulhos', 'encanador']],
-  ['eletricista/santo-andre', 'Eletricista em Santo André', 'peça orçamento',
-    'Peça orçamento de eletricista em Santo André para chuveiro elétrico, tomadas, iluminação ou disjuntor. Informe o CEP e publique seu pedido grátis.',
+  ['eletricista/santo-andre', 'Eletricista em Santo André', 'orçamento grátis em minutos — chuveiro, tomadas e disjuntor',
+    'Precisa de eletricista em Santo André? Descreva chuveiro, tomadas ou disjuntor e publique grátis em minutos. Até 4 profissionais, contato protegido.',
     'Como pedir orçamento de eletricista em Santo André',
     'Para instalar um chuveiro elétrico, informe o modelo e se há um ponto de instalação no local. Para tomadas e luminárias, indique quantas são e em quais cômodos. Se o disjuntor desarma, descreva quando acontece e se afeta um cômodo ou todo o imóvel. Informe o CEP do atendimento e, em condomínio, o horário permitido para o serviço. Ao receber uma proposta, confirme se o valor inclui visita, diagnóstico, materiais e mão de obra.',
     ['eletricista/diadema', 'eletricista/abc', 'montador-de-moveis/santo-andre']],
