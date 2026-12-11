@@ -1,5 +1,5 @@
 {
-  "consultadoEm": "2026-12-08",
+  "consultadoEm": "2026-12-10",
   "origem": "qf_profissional_cidades + qf_profissionais.especialidades",
   "cidades": [
     {
@@ -129,6 +129,35 @@
         "cat_impermeabilizacao",
         "cat_marceneiro",
         "cat_pintor"
+      ]
+    },
+    {
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "especialidades": [
+        "cat_automacao_industrial",
+        "cat_automacao_residencial",
+        "cat_caixa_dagua",
+        "cat_cftv_alarmes",
+        "cat_custom_designer_1n318qs",
+        "cat_custom_manutencao_13jx2ii",
+        "cat_custom_planejador_mj9wyl",
+        "cat_custom_seguranca_do_trabalho_b6w9g4",
+        "cat_desentupidor",
+        "cat_diarista",
+        "cat_eletricista",
+        "cat_encanador",
+        "cat_faxina_pos_obra",
+        "cat_garcom_buffet",
+        "cat_gesseiro",
+        "cat_jardinagem",
+        "cat_marceneiro",
+        "cat_marido_aluguel",
+        "cat_montador",
+        "cat_motorista",
+        "cat_pintor",
+        "cat_piscineiro",
+        "cat_professor"
       ]
     },
     {
