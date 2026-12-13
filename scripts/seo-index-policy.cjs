@@ -9,7 +9,7 @@ const localPriorities = {
   'ribeirao-pires': ['eletricista', 'encanador', 'pintor'],
   'rio-grande-da-serra': ['eletricista', 'encanador'],
   osasco: ['eletricista', 'encanador'],
-  suzano: ['eletricista', 'pedreiro'],
+  suzano: ['eletricista', 'pedreiro', 'manutencao-de-bicicleta'],
   guarulhos: ['eletricista', 'encanador', 'diarista', 'pintor', 'pedreiro', 'montador-de-moveis', 'desentupidor', 'ar-condicionado', 'gasista'],
   'sao-paulo': ['eletricista', 'encanador', 'diarista', 'pintor', 'pedreiro', 'montador-de-moveis', 'limpeza-de-estofados-e-tapetes', 'faxina-pos-obra', 'gasista']
 };
