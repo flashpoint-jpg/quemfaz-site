@@ -305,6 +305,38 @@ if (!sitemap.has(aboutUrl)) {
 
 /* Ajuste de snippets após a auditoria do Search Console: títulos curtos e descrições claras. */
 const searchSnippetFixes = {
+  '/': {
+    title: 'Quem Faz Serviços | Peça orçamentos grátis na sua região',
+    description: 'Precisa de eletricista, diarista ou encanador? Descreva o serviço e informe seu CEP. Publique grátis e receba até 4 contatos pelo WhatsApp.'
+  },
+  '/servicos/': {
+    title: 'Serviços perto de você | Orçamento grátis no Quem Faz',
+    description: 'Escolha o serviço, informe sua cidade e peça orçamento grátis. Encontre profissionais para limpeza, montagem de móveis, reformas e reparos.'
+  },
+  '/servicos/eletricista/santo-andre/': {
+    title: 'Eletricista em Santo André | Peça orçamento grátis',
+    description: 'Chuveiro sem aquecer, tomada com defeito ou disjuntor desarmando? Informe o bairro e peça orçamento grátis a eletricistas em Santo André.'
+  },
+  '/servicos/gasista/guarulhos/': {
+    title: 'Gasista em Guarulhos | Orçamento grátis para instalação',
+    description: 'Vai instalar um fogão ou aquecedor em Guarulhos? Informe o equipamento, o tipo de gás e o CEP para pedir orçamento grátis a um gasista.'
+  },
+  '/servicos/pedreiro/guarulhos/': {
+    title: 'Pedreiro em Guarulhos | Orçamento grátis para sua obra',
+    description: 'Precisa de reboco, alvenaria ou pequenos reparos em Guarulhos? Informe o bairro e as medidas da área para pedir orçamento grátis a um pedreiro.'
+  },
+  '/servicos/montador-de-moveis/santo-andre/': {
+    title: 'Montador de móveis em Santo André | Orçamento grátis',
+    description: 'Peça orçamento grátis para montar ou desmontar móveis em Santo André. Para guarda-roupas, informe o modelo, o número de portas e o bairro.'
+  },
+  '/servicos/eletricista/diadema/': {
+    title: 'Eletricista em Diadema | Solicite orçamento grátis',
+    description: 'Precisa trocar tomadas, instalar iluminação ou avaliar um disjuntor em Diadema? Descreva o serviço e peça orçamento grátis a eletricistas da região.'
+  },
+  '/servicos/manutencao-de-bicicleta/suzano/': {
+    title: 'Manutenção de bicicleta em Suzano | Orçamento grátis',
+    description: 'Peça orçamento grátis para revisão de bicicleta em Suzano. Informe o modelo da bike e se precisa ajustar freios, regular marchas ou trocar peças.'
+  },
   '/para-profissionais/limpeza-de-sofa/': {
     title: 'Cadastro de profissional de limpeza de sofá | Quem Faz',
     description: 'Trabalha com limpeza de sofá? Cadastre seu perfil no Quem Faz e consulte oportunidades conforme a cidade e a disponibilidade local.'
