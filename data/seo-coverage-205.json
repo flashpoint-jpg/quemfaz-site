@@ -1,5 +1,5 @@
 {
-  "consultadoEm": "2026-12-10",
+  "consultadoEm": "2026-12-13",
   "origem": "qf_profissional_cidades + qf_profissionais.especialidades",
   "cidades": [
     {
@@ -237,6 +237,13 @@
         "cat_pedreiro",
         "cat_pintor",
         "cat_telhadista"
+      ]
+    },
+    {
+      "cidade": "Biritiba Mirim",
+      "uf": "SP",
+      "especialidades": [
+        "cat_eletricista"
       ]
     },
     {
