@@ -1,7 +1,45 @@
 {
-  "consultadoEm": "2026-12-13",
+  "consultadoEm": "2026-12-16",
   "origem": "qf_profissional_cidades + qf_profissionais.especialidades",
   "cidades": [
+    {
+      "cidade": "Lauro de Freitas",
+      "uf": "BA",
+      "especialidades": [
+        "cat_caixa_dagua",
+        "cat_chaveiro",
+        "cat_desentupidor",
+        "cat_eletricista",
+        "cat_encanador",
+        "cat_maquina_lavar",
+        "cat_marido_aluguel",
+        "cat_pedreiro",
+        "cat_pintor",
+        "cat_telhadista",
+        "cat_toldos_cortinas"
+      ]
+    },
+    {
+      "cidade": "Salvador",
+      "uf": "BA",
+      "especialidades": [
+        "cat_caixa_dagua",
+        "cat_calheiro",
+        "cat_chaveiro",
+        "cat_desentupidor",
+        "cat_eletricista",
+        "cat_encanador",
+        "cat_gesseiro",
+        "cat_impermeabilizacao",
+        "cat_maquina_lavar",
+        "cat_marido_aluguel",
+        "cat_montador",
+        "cat_pedreiro",
+        "cat_pintor",
+        "cat_telhadista",
+        "cat_toldos_cortinas"
+      ]
+    },
     {
       "cidade": "Aparecida de Goiânia",
       "uf": "GO",
