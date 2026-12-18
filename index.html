@@ -19155,7 +19155,7 @@ alt=""></noscript>
     shell.setAttribute('data-role', 'anon');
     const isLanding = found.route.pattern === '/';
     if (global.QFEarly) global.QFEarly.capture();
-    const reuseHome = isLanding && shell.getAttribute('data-qf-prerender') === 'home' && !!shell.querySelector('[data-landing-service-form]');
+    const reuseHome = isLanding && shell.getAttribute('data-qf-prerender') === 'home' && !!shell.querySelector('[data-landing-service-search]');
     shell.removeAttribute('data-qf-prerender');
     if (!reuseHome) shell.innerHTML = '<div id="app-content"></div>' + (!isLanding && global.QFSupport ? global.QFSupport.buttonHtml() : '');
     const content = document.getElementById('app-content');
