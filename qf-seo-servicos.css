@@ -96,3 +96,23 @@
   .seo-stage2 .seo-hero>div>.seo-benefits{order:1;margin:14px 0 0}
   .seo-stage2 .seo-hero>div>.seo-cta+p{order:2;margin:10px 0 0}
 }
+
+/* Serviços e páginas de orçamento */
+body.seo-page .seo-header{background:white;border-bottom:1px solid #dae3ee;box-shadow:none}
+body.seo-page .seo-header-inner{min-height:54px;gap:12px}
+body.seo-page .seo-header img{content:url('/assets/qf-logo-20261013.webp');width:124px;height:41px}
+body.seo-page .seo-header :is(a,summary,button){color:#15345a;font-size:14px}
+body.seo-page .seo-header .seo-menu-orders{color:#135bbb;border:1px solid #cfdef1;background:#fff;padding:7px 12px}
+body.seo-page .seo-main{padding-block:16px 30px}
+body.seo-page .seo-main h1{font-size:clamp(26px,3vw,35px);line-height:1.16;letter-spacing:-.025em}
+body.seo-page .seo-main h2{font-size:clamp(18px,2vw,22px);line-height:1.25;letter-spacing:-.015em}
+body.seo-page .seo-main .seo-lead{font-size:16px;line-height:1.5}
+body.seo-page .seo-main :is(.seo-form,.seo-content){border-radius:12px;padding:clamp(14px,2vw,22px);box-shadow:none}
+body.seo-page .seo-main :is(.seo-cta,.landing-submit){font-size:14px;min-height:42px;padding:10px 16px;border-radius:8px}
+@media(min-width:761px){body.seo-page .seo-hero{gap:28px}body.seo-page .seo-main .landing-submit{width:fit-content}}
+@media(max-width:760px){
+ body.seo-page .seo-header img{width:100px;height:36px}
+ body.seo-page .seo-header :is(a,summary,button){font-size:13px}
+ body.seo-page .seo-header .seo-menu-orders{padding:7px 9px}
+ body.seo-page .seo-header .seo-menu{gap:8px}
+}
