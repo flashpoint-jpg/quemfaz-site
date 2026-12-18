@@ -179,3 +179,45 @@
   .qf-approved-preview { grid-template-columns: 1fr; }
   .qf-approved-preview-menu { display: none; }
 }
+
+/* Página inicial pública — alinhamento responsivo */
+
+#app-shell[data-route="inicio"] #app-content:has(.qf-m3l) {min-width:0;width:100%}
+#app-shell .qf-m3l-catgrid {min-width:0}
+#app-shell .qf-m3l-catgrid > * {min-width:0;overflow-wrap:anywhere}
+#app-shell .qf-m3l-hero-in {padding-block:28px 22px;min-width:0}
+#app-shell .qf-m3l-hero-in > * {min-width:0}
+#app-shell .qf-m3l-photo {overflow:hidden;border-radius:22px;aspect-ratio:1.68;box-shadow:0 10px 26px #123b711a}
+#app-shell .qf-m3l-photo:before {display:none}
+#app-shell .qf-m3l-brand img {content:url("/assets/qf-logo-20261013.webp")}
+#app-shell .qf-m3l-photo img {content:url("/assets/qf-approved-2.webp");content:url("/assets/qf-approved-2.webp") / "Equipe de profissionais da Quem Faz";width:181%;max-width:none;margin-left:-81%;height:100%;object-fit:cover;object-position:center top;border-radius:0;box-shadow:none}
+#app-shell .qf-m3l-badge {max-width:calc(100% - 24px);padding:8px 12px}
+#app-shell #qf-pedido-facil:has(.qf-intent-chooser) {border:1px solid #cedff1!important;box-shadow:0 8px 28px #0b3d9110!important}
+#app-shell #qf-pedido-facil form.stack:has(#home-service-search) {width:100%;max-width:none!important;min-width:0}
+#app-shell #qf-pedido-facil .qf-intent-choices {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+#app-shell #qf-pedido-facil .qf-intent-choice {height:100%;min-width:0;margin:0;box-shadow:none}
+#app-shell #qf-pedido-facil .qf-intent-choice__body {min-width:0;overflow-wrap:anywhere}
+@media(max-width:899px){
+ #app-shell .qf-m3l-hero-in {padding-block:18px;gap:16px;grid-template-columns:minmax(0,1fr)}
+ #app-shell .qf-m3l h1 {font-size:clamp(26px,8.5vw,42px);line-height:1.12;margin:12px 0}
+ #app-shell .qf-m3l-photo {width:100%;max-width:510px;justify-self:center}
+ #app-shell #qf-pedido-facil .qf-intent-choices {grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ #app-shell .qf-m3l-cta-band {display:grid;grid-template-columns:minmax(0,1fr);padding:20px}
+}
+@media(max-width:560px){
+ #app-shell .qf-m3l-wrap {padding-inline:14px}
+ #app-shell .qf-m3l-brand img {width:138px}
+ #app-shell .qf-m3l-photo {border-radius:16px}
+ #app-shell .qf-m3l-badge {font-size:11px;bottom:8px;left:8px;padding:6px 9px;gap:6px;max-width:calc(100% - 16px)}
+ #app-shell .qf-m3l-badge b {font-size:12px}
+ #app-shell #qf-pedido-facil:has(.qf-intent-chooser) {padding:12px!important}
+ #app-shell #qf-pedido-facil .qf-intent-choice {padding:12px 10px!important;gap:8px!important;grid-template-columns:32px minmax(0,1fr) 24px!important;min-height:0!important}
+ #app-shell #qf-pedido-facil .qf-intent-choice__icon {width:32px;height:36px}
+ #app-shell #qf-pedido-facil .qf-intent-choice__arrow {width:24px;height:24px}
+ #app-shell #qf-pedido-facil .qf-intent-choice__badge {white-space:normal}
+ #app-shell #qf-pedido-facil .qf-home-problem-title {font-size:21px!important;line-height:1.2}
+ #app-shell[data-route="inicio"] #app-content:has(.qf-m3l):not(:has(.app-header)) {padding-top:0!important}
+ #app-shell .qf-m3l-benefits {grid-template-columns:minmax(0,1fr)}
+ #app-shell .qf-m3l-catgrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app-shell .qf-m3l-cats-head {align-items:start;flex-direction:column}
+}
