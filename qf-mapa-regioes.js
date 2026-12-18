@@ -353,7 +353,7 @@
  }
  function run(){mount();new MutationObserver(mount).observe(document.body,{childList:true,subtree:true})}
  const sheet=document.createElement('link');
- sheet.rel='stylesheet';sheet.href='/qf-vitrine-1812.css';
+ sheet.rel='stylesheet';sheet.href='/qf-vitrine-1812.css';const fix=document.createElement('link');fix.rel='stylesheet';fix.href='/qf-alinhamento-1812.css';document.head.appendChild(fix);
  sheet.onload=()=>{if(document.body)run();else document.addEventListener('DOMContentLoaded',run,{once:true})};
  document.head.appendChild(sheet);
 })();

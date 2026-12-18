@@ -37,7 +37,7 @@
 /* Padrão visual único (igual à home): cabeçalho, paleta, botões e títulos. */
 .seo-page{--qf-navy:#051d49;--qf-ink:#091449;--qf-orange:#ff8000;--qf-border:#d8e0eb;--qf-paper:#f6f8fb;--qf-cta:#d45000;background:#fff;color:var(--qf-ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.5}
 .seo-header{background:linear-gradient(105deg,#041a45,#08366f);border:0;border-bottom:4px solid var(--qf-orange);padding:0;display:block}
-.seo-header-inner{width:min(100% - 72px,1180px);margin-inline:auto;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.seo-header-inner{width:min(100% - 72px,1320px);margin-inline:auto;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
 .seo-brand{display:flex;align-items:center}
 .seo-header img{display:block;width:150px;height:50px;object-fit:contain}
 .seo-menu{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:700}
@@ -54,8 +54,8 @@
 .seo-menu-pop a+a{border-top:1px solid var(--qf-border)}
 .seo-menu-pop a:hover{background:#eef4fc}
 .seo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.seo-main{width:min(100% - 72px,1180px);max-width:none;padding:24px 0 36px}
-.seo-footer{width:min(100% - 72px,1180px);max-width:none;padding:30px 0}
+.seo-main{width:min(100% - 72px,1320px);max-width:none;padding:24px 0 36px}
+.seo-footer{width:min(100% - 72px,1320px);max-width:none;padding:30px 0}
 .seo-page h1,.seo-page h2,.seo-page .seo-form>h2,.seo-content h2{color:var(--qf-ink)}
 .seo-page h2{font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .seo-page h1{font-weight:850;letter-spacing:-.05em}
@@ -76,7 +76,7 @@
 .seo-page .seo-header a,.seo-page .seo-header summary{color:#fff}
 .seo-page .seo-header .seo-menu-pop a{color:var(--qf-ink)}
 .seo-page .seo-footer{width:auto;max-width:none;margin:40px 0 0;padding:0;background:#051d49;color:#fff;font-size:14px}
-.seo-footer-inner{width:min(100% - 72px,1180px);margin:0 auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.seo-footer-inner{width:min(100% - 72px,1320px);margin:0 auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .seo-footer-brand{display:flex;align-items:center;gap:14px;color:#c9d4ea}
 .seo-footer-brand img{display:block;width:112px;height:38px;object-fit:contain}
 .seo-footer-links{display:flex;align-items:center;gap:18px;font-weight:600}

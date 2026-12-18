@@ -1,0 +1,20 @@
+/* Alinhamento visual 18/12 - PC, tablet e celular. Somente ajustes de layout. */
+.nv-home .nv-note,.nv-home .nv-note:nth-child(3),.nv-home .nv-note:last-child{right:0}
+.nv-home .nv-grid a{align-items:flex-start}
+.nv-home h1,.nv-home h2,.nv-home h3{text-wrap:balance}
+@media(min-width:1101px){
+ #app-shell .nv-home .qf-m3l-cta-band{background:linear-gradient(100deg,#032150 0%,#0061cc 62%,#0756b3 100%);position:relative;overflow:hidden}
+ #app-shell .nv-home .qf-m3l-cta-band:after{content:"";position:absolute;top:0;bottom:0;right:0;width:30%;background:url('/assets/qf-servicos-profissional.webp') right 14%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
+ #app-shell .nv-home .qf-m3l-cta-band>*{position:relative;z-index:1}
+}
+@media(min-width:681px) and (max-width:990px){
+ .nv-home .nv-art{max-width:none;width:100%;justify-self:stretch;margin-bottom:12px}
+ .nv-home .nv-image,.nv-home .nv-art:before{border-radius:20px}
+ .nv-home .nv-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .nv-home .nv-grid>a{grid-column:span 2}
+ .nv-home .nv-grid>a:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:680px){
+ .nv-home .nv-pop{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}
+ .nv-home .nv-pop button{min-height:36px}
+}
