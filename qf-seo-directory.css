@@ -103,3 +103,39 @@
   .directory-cta p{font-size:15px}
   .seo-page .directory-cta>a{width:100%;justify-content:center;min-height:52px;font-size:17px;box-sizing:border-box}
 }
+
+/* Catálogo compacto */
+body.seo-directory .directory-hero{min-height:0;padding:20px 24px;background:#edf5ff;color:#0f2d54;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+body.seo-directory .directory-hero-copy{flex:1;max-width:640px;min-width:0}
+body.seo-directory .directory-hero h1{color:#102849;font-size:clamp(24px,2.7vw,32px)}
+body.seo-directory .directory-hero h1 span{color:#155bbe}
+body.seo-directory .directory-hero h1+p{color:#364e6b;font-size:15px;margin:6px 0 12px}
+body.seo-directory .directory-hero .seo-eyebrow{display:none}
+body.seo-directory .directory-hero .directory-hero-link{color:#1558aa;font-size:13px;margin-top:8px}
+body.seo-directory .directory-trust{color:#304968;margin-top:8px;font-size:12px;gap:8px 14px;flex-wrap:wrap}
+body.seo-directory .directory-trust svg{color:#1467be;width:16px;height:16px}
+body.seo-directory .directory-search{border-radius:8px;box-shadow:none}
+body.seo-directory .directory-search :is(button,input){min-height:42px;height:auto;font-size:14px}
+body.seo-directory .directory-search button{background:#145cc4;padding:8px 16px}
+body.seo-directory .directory-section{margin-top:20px}
+body.seo-directory .directory-grid{gap:10px}
+body.seo-directory .directory-card{border:1px solid #dae3ee;border-radius:9px;background:#fff;min-height:64px;gap:10px;padding:10px;grid-template-columns:36px minmax(0,1fr) auto;align-items:center}
+body.seo-directory .directory-card:hover{background:#f4f8ff;border-color:#8ab1e2}
+body.seo-directory .directory-icon{width:36px;height:36px;background:#edf5ff;color:#155ab4}
+body.seo-directory .directory-icon svg{width:22px;height:22px}
+body.seo-directory .directory-card-text b{font-size:15px;font-weight:650}
+body.seo-directory .directory-card-text small{font-size:13px}
+body.seo-directory .directory-cta{padding:16px 20px;border-radius:10px}
+body.seo-directory .directory-cta>a{min-height:42px;font-size:14px;width:fit-content}
+@media(min-width:850px){
+ body.seo-directory .directory-hero:after{content:"";align-self:stretch;width:35%;background:url('/assets/qf-servicos-profissional.webp') center top/cover no-repeat;border-radius:10px}
+}
+@media(max-width:760px){
+ body.seo-directory .directory-hero{padding:15px}
+ body.seo-directory .directory-grid{grid-template-columns:minmax(0,1fr)}
+ body.seo-directory .directory-card{min-height:52px;justify-items:start}
+ body.seo-directory .directory-search input{font-size:16px}
+ body.seo-directory .directory-search button{min-height:44px}
+ body.seo-directory .directory-head{flex-wrap:wrap}
+ body.seo-directory .directory-head a{display:inline-flex;font-size:13px}
+}
