@@ -226,3 +226,87 @@
   if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);
   g.QFMapaRegioes = { norm: norm, html: cartaoHtml };
 })(window);
+
+// Apresentação da home pública. O pedido continua no fluxo nativo.
+;(()=>{
+ const paths={
+ search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
+ pin:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ home:'M2 11 12 3l10 8 M5 10v11h5v-6h4v6h5V10',
+ plug:'M8 2v6m8-6v6M5 8h14v3a7 7 0 0 1-14 0zM12 18v4',
+ clean:'M9 3h6l1 6-3 4v8H3v-6l4-5V6h4M18 11v6m-3-3h6M19 3v4m-2-2h4',
+ paint:'M3 3h15v7H3zM18 6h3v7l-10 2v3m-1 0h2v4h-2z',
+ tool:'M21 4l-5 5-2-1-1-2 5-5a7 7 0 0 0-9 9l-7 7a3 3 0 0 0 5 5l7-7a7 7 0 0 0 7-11z',
+ check:'M12 2 3 6v6q1 7 9 10 8-3 9-10V6zM8 12l3 3 5-6',
+ star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+ clock:'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ doc:'M6 3h9l4 4v14H5V3zM9 11h6M9 15h5',
+ people:'M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a8 7 0 0 1 16 0v2M18 4q6 4 0 7m1 3 3 5',
+ plus:'M12 6v12M6 12h12M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'};
+ const icon=k=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>';
+ const categories=[['home','Reformas','Construção, alvenaria e reparos','Pedreiro'],['plug','Instalações','Elétrica e hidráulica','Eletricista'],['clean','Limpeza','Residencial e comercial','Diarista'],['paint','Pintura','Paredes e fachadas','Pintor'],['tool','Mais serviços','Veja as categorias','']];
+ const benefits=[['check','Profissionais verificados','Selo de verificação'],['star','Avaliações reais','Notas de clientes'],['clock','Resposta rápida','Avisos de pedidos'],['plus','Grátis para você','Sem compromisso']];
+ function mount(){
+ const root=document.querySelector('.qf-m3l');
+ if(!root||root.querySelector('.nova-vitrine'))return;
+ const hero=root.querySelector('.qf-m3l-hero'),menu=root.querySelector('.qf-m3l-menu'),brand=root.querySelector('.qf-m3l-brand');
+ if(!hero||!menu||!brand)return;
+ const panel=document.createElement('div');panel.className='nova-vitrine';
+ panel.innerHTML=`<section class="nv-hero"><div class="nv-wrap nv-columns"><div class="nv-copy">
+ <span class="nv-label">${icon('check')} Profissionais da sua região</span>
+ <h1>Encontre quem faz<br>o serviço que você <em>precisa.</em></h1>
+ <p>Reformas, instalações, limpeza, pintura e muito mais. Publique seu pedido grátis e receba propostas de profissionais da sua região.</p>
+ <form class="nv-search">
+ <label>${icon('search')}<span>O que você precisa?<input type="search" required maxlength="100" list="nv-list" placeholder="Ex.: pintura, elétrica"></span></label>
+ <label>${icon('pin')}<span>Seu bairro ou cidade<input type="text" maxlength="80" placeholder="Ex.: Santo André, SP"></span></label>
+ <button class="nv-orange">${icon('search')} Buscar profissionais</button></form><datalist id="nv-list"></datalist>
+ <div class="nv-pop">Popular: ${['Pintura','Limpeza','Reforma','Eletricista','Encanador','Montagem de móveis'].map(s=>'<button type="button" data-nv-service="'+s+'">'+s+'</button>').join('')}</div>
+ <div class="nv-benefits">${benefits.map(([i,t,s])=>'<div>'+icon(i)+'<span><b>'+t+'</b>'+s+'</span></div>').join('')}</div></div>
+ <div class="nv-art"><div class="nv-image" role="img" aria-label="Equipe de pintura, manutenção e limpeza"></div>
+ <div class="nv-note">${icon('check')}<span><b>Pedido gratuito</b>Publique sem compromisso</span></div>
+ <div class="nv-note">${icon('star')}<span><b>Avaliações</b>Compare os profissionais</span></div>
+ <div class="nv-note">${icon('pin')}<span><b>Na sua região</b>Até 4 contatos</span></div></div></div></section>
+ <section class="nv-wrap nv-services" id="nv-servicos"><div class="nv-line"><h2>O que você precisa hoje?</h2><a href="/servicos/">Ver todas as categorias →</a></div><p>Escolha uma categoria e encontre profissionais especializados.</p>
+ <div class="nv-grid">${categories.map(([i,t,s,q])=>'<a href="'+(q?'/servicos/'+q.toLowerCase()+'/':'/servicos/')+'"><i>'+icon(i)+'</i><span><b>'+t+'</b>'+s+'<strong>Ver serviços →</strong></span></a>').join('')}</div></section>
+ <section class="nv-wrap nv-how" id="nv-como"><small>SIMPLES E RÁPIDO</small><h2>Publique seu pedido em 3 passos</h2><div>${[['doc','Descreva o serviço','Conte o que precisa e informe o local.'],['people','Receba propostas','Até 4 profissionais podem entrar em contato.'],['check','Escolha e contrate','Compare as propostas e escolha a melhor.']].map(([i,t,s],n)=>'<article><sup>'+(n+1)+'</sup>'+icon(i)+'<span><b>'+t+'</b>'+s+'</span></article>').join('')}</div>
+ <button class="nv-orange" data-nv-order>Publicar meu pedido grátis →</button></section>`;
+ const inputs=panel.querySelectorAll('input'),service=inputs[0],place=inputs[1];
+ function openOrder(query,city){
+ const slot=root.querySelector('#qf-pedido-facil');
+ if(!slot){hero.scrollIntoView();return}
+ if(!slot.closest('dialog')&&(slot.hidden||slot.querySelector('#home-service-search')))root.querySelector('.qf-m3l-cta-band [data-action="landing-all-services"]')?.click();
+ const input=root.querySelector('#home-service-search'),problem=root.querySelector('#home-problem');
+ if(!input){(root.querySelector('#qf-pedido-facil')||hero).scrollIntoView({block:'start'});return}
+ if(!input.closest('dialog'))root.classList.add('nv-open');
+ if(query){
+ input.value=query;input.dispatchEvent(new Event('input',{bubbles:true}));
+ const options=Array.from(root.querySelectorAll('#home-service-results [role=option]'));
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const match=options.find(b=>norm(b.textContent)===norm(query));if(match)match.click();
+ if(city&&problem&&!problem.value.trim()){problem.value=query+' em '+city+' — ';problem.dispatchEvent(new Event('input',{bubbles:true}))}
+ }
+ input.scrollIntoView({block:'center'});input.focus({preventScroll:true});
+ }
+ panel.querySelector('form').onsubmit=e=>{e.preventDefault();openOrder(service.value.trim(),place.value.trim())};
+ service.onfocus=()=>{const list=panel.querySelector('datalist');if(list.childElementCount)return;root.querySelectorAll('#home-service option').forEach(opt=>{if(opt.value)list.append(new Option(opt.textContent,opt.textContent))})};
+ root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-nv-service],[data-nv-order],[data-nv-how],[data-nv-about]');
+ if(!b)return;
+ e.preventDefault();
+ if(b.hasAttribute('data-nv-how')){b.closest('details')?.removeAttribute('open');return panel.querySelector('.nv-how').scrollIntoView()}
+ if(b.hasAttribute('data-nv-about'))return root.querySelector('.qf-m3l-footer')?.scrollIntoView();
+ if(b.dataset.nvService){service.value=b.dataset.nvService;service.focus();return}
+ openOrder(service.value.trim(),place.value.trim())
+ });
+ brand.innerHTML='<span class="nv-symbol">'+icon('home')+icon('tool')+'</span><span>Quem Faz <em>Serviços</em><small>CONECTANDO VOCÊ AOS MELHORES PROFISSIONAIS</small></span>';
+ menu.innerHTML='<a href="/">Início</a><a href="/servicos/">Categorias ⌄</a><button data-nv-how>Como funciona</button><a href="/para-profissionais/">Profissionais</a><button data-nv-about>Sobre</button><button data-action="landing-my-orders">Meus pedidos</button><button class="nv-orange" data-nv-order>'+icon('plus')+' Publicar pedido grátis</button>';
+ root.querySelector('.qf-m3l-mobile-menu [data-desk-go]')?.setAttribute('data-nv-how','');
+ if(!location.search&&(!location.hash||location.hash==='#/'))root.classList.add('nv-start');
+ hero.before(panel);root.classList.add('nv-home');
+ }
+ function run(){mount();new MutationObserver(mount).observe(document.body,{childList:true,subtree:true})}
+ const sheet=document.createElement('link');
+ sheet.rel='stylesheet';sheet.href='/qf-vitrine-1812.css';
+ sheet.onload=()=>{if(document.body)run();else document.addEventListener('DOMContentLoaded',run,{once:true})};
+ document.head.appendChild(sheet);
+})();
