@@ -452,6 +452,56 @@
   if(popup?.open){popup.scrollTop=0;return;}
   el?.scrollIntoView({behavior:'auto',block:'start'});
  }
+ // A folha global fica inerte atrás de um showModal(). Eleve o mesmo
+ // formulário para preservar validações, callbacks e o pedido selecionado.
+ function mountCancellation(popup){
+  popup.addEventListener('click',event=>{
+   const trigger=event.target.closest('[data-action="cancelar-pedido"]');
+   if(!trigger)return;
+   g.setTimeout(()=>{
+    const doc=popup.ownerDocument;
+    const overlay=doc.querySelector('#sheet-overlay:not(.is-hidden)');
+    if(!popup.open||!popup.isConnected||!overlay||overlay.closest('dialog'))return;
+    if(!overlay.querySelector('[data-qf-cancelar]')&&overlay.dataset.confirm!=='true')return;
+    const layer=doc.createElement('dialog');
+    layer.className='qf-cancel-layer';
+    layer.setAttribute('aria-label','Cancelar pedido');
+    layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:hidden';
+    const parent=overlay.parentNode;
+    let alerts=doc.querySelector('.toast-stack');
+    if(!alerts){alerts=doc.createElement('div');alerts.className='toast-stack';alerts.setAttribute('aria-live','polite');}
+    doc.body.append(layer);
+    layer.append(overlay,alerts);
+    function restore(){
+     observer.disconnect();
+     popup.removeEventListener('close',restore);
+     overlay.classList.add('is-hidden');
+     parent.append(overlay);
+     if(layer.open)layer.close();
+     layer.remove();
+     if(popup.open&&popup.isConnected){
+      popup.append(alerts);
+      if(trigger.isConnected)trigger.focus({preventScroll:true});
+     }else doc.body.append(alerts);
+    }
+    const observer=new MutationObserver(()=>{
+     if(overlay.classList.contains('is-hidden'))restore();
+    });
+    observer.observe(overlay,{attributes:true,attributeFilter:['class']});
+    layer.addEventListener('cancel',e=>{
+     e.preventDefault();
+     const dismiss=overlay.querySelector('.sheet__close,button[id$="_cancel"]');
+     if(dismiss)dismiss.click();
+    });
+    popup.addEventListener('close',restore,{once:true});
+    try{layer.showModal()}catch(error){restore();throw error}
+   },0);
+  },true);
+  popup.addEventListener('close',()=>{
+   const alerts=popup.querySelector(':scope > .toast-stack');
+   if(alerts)popup.ownerDocument.body.append(alerts);
+  },{once:true});
+ }
  function openOrderPopup(service){
   const el=host();if(!el||el.closest('.qf-order-popup'))return;
   const popup=g.document.createElement('dialog');
@@ -472,6 +522,7 @@
   if(!resumable&&(state.mode!=='intro'||!work()?.querySelector('[data-home-problem]')||
     (service&&!work()?.querySelector('#home-service')?.value)))intro('',service);
   el.hidden=false;
+  mountCancellation(popup);
   popup.showModal();
   popup.querySelector('h2').focus({preventScroll:true});
  }
