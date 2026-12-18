@@ -323,3 +323,57 @@
  #app-shell[data-route] .tabbar__item{font-size:10px!important;padding-inline:1px!important}
  #app-shell[data-route] .tabbar__item>span{font-size:10px!important}
 }
+
+/* Menu de cima no celular: longe da borda/status, alvo de toque grande e acima do conteúdo.
+   Corrige o cabeçalho compacto (padding-block:5px) que deixava o ☰ colado no topo. */
+@media (max-width:899px){
+  #app-shell .qf-m3l-header{
+    position:sticky!important;top:0!important;z-index:200!important;
+    padding-top:env(safe-area-inset-top,0px)!important;
+    pointer-events:auto!important;
+  }
+  #app-shell[data-route] .qf-m3l-header-in{
+    padding-top:16px!important;padding-bottom:14px!important;
+    min-height:80px!important;align-items:center!important;gap:12px!important;
+  }
+  #app-shell .qf-m3l-mobile-menu{position:relative!important;z-index:202!important;flex:none!important}
+  #app-shell .qf-m3l-mobile-menu>summary{
+    display:grid!important;place-items:center!important;
+    width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
+    padding:12px!important;margin:0!important;border-radius:14px!important;
+    font-size:30px!important;line-height:1!important;cursor:pointer!important;
+    touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;
+    pointer-events:auto!important;position:relative!important;z-index:203!important;
+  }
+  #app-shell .qf-m3l-mobile-menu>nav{
+    top:calc(100% + 10px)!important;right:0!important;z-index:204!important;
+    min-width:min(260px,calc(100vw - 28px))!important;padding:10px!important;
+  }
+  #app-shell .qf-m3l-mobile-menu>nav :is(a,button){
+    display:flex!important;align-items:center!important;
+    min-height:52px!important;padding:14px!important;font-size:16px!important;
+    touch-action:manipulation!important;
+  }
+  /* Demais barras de cima (telas internas e landing antiga) */
+  #app-shell :is(.topbar,.qf-app-header,.qf-landing-topbar,.qf-request-header):not(.qf-fixed-bar){
+    position:sticky!important;top:0!important;z-index:200!important;
+    padding-top:calc(env(safe-area-inset-top,0px) + 16px)!important;
+    padding-bottom:14px!important;pointer-events:auto!important;
+  }
+  #app-shell :is(.topbar,.qf-app-header,.qf-landing-topbar,.qf-request-header)
+    :is(button,a,summary,.btn,.topbar__back,.qf-topbar-support,.qf-topbar-bell){
+    min-height:52px!important;touch-action:manipulation!important;
+    -webkit-tap-highlight-color:transparent!important;pointer-events:auto!important;
+  }
+  #app-shell :is(.topbar__back,.qf-topbar-support,.qf-topbar-bell,.qf-approved-mobile-menu>summary){
+    width:52px!important;height:52px!important;min-width:52px!important;
+    display:inline-grid!important;place-items:center!important;padding:10px!important;
+  }
+  #app-shell .qf-approved-mobile-menu{position:relative!important;z-index:202!important}
+  #app-shell .qf-approved-mobile-menu>nav{top:calc(100% + 10px)!important;z-index:204!important}
+  #app-shell .qf-approved-mobile-menu>nav>*{min-height:52px!important;padding-block:14px!important}
+  #app-shell :is(.topbar,.qf-app-header,.qf-landing-topbar,.qf-request-header).qf-fixed-bar{
+    z-index:200!important;padding-top:calc(env(safe-area-inset-top,0px) + 16px)!important;padding-bottom:14px!important;pointer-events:auto!important;
+  }
+  #app-shell .qf-home-prof-menu{z-index:204!important}
+}
