@@ -293,14 +293,58 @@
  const b=e.target.closest('[data-nv-service],[data-nv-order],[data-nv-how],[data-nv-about]');
  if(!b)return;
  e.preventDefault();
- if(b.hasAttribute('data-nv-how')){b.closest('details')?.removeAttribute('open');return panel.querySelector('.nv-how').scrollIntoView()}
- if(b.hasAttribute('data-nv-about'))return root.querySelector('.qf-m3l-footer')?.scrollIntoView();
+ if(b.hasAttribute('data-nv-how')){if(about.open)about.close();b.closest('details')?.removeAttribute('open');how.focus({preventScroll:true});return how.scrollIntoView({block:'center'})}
+ if(b.hasAttribute('data-nv-about')){b.closest('details')?.removeAttribute('open');return about.showModal()}
  if(b.dataset.nvService){service.value=b.dataset.nvService;service.focus();return}
  openOrder(service.value.trim(),place.value.trim())
  });
- brand.innerHTML='<span class="nv-symbol">'+icon('home')+icon('tool')+'</span><span>Quem Faz <em>Serviços</em><small>CONECTANDO VOCÊ AOS MELHORES PROFISSIONAIS</small></span>';
+ const logo=brand.querySelector('img');
+ if(logo){logo.src='/assets/qf-logo-20261013.webp';logo.width=150;logo.height=50}
+ const how=panel.querySelector('.nv-how');
+ how.tabIndex=-1;
+ const drawings=[
+ '<rect x="17" y="10" width="31" height="41" rx="5" fill="white" stroke="#0a58bd"/><rect x="25" y="6" width="15" height="8" rx="3" fill="#146dda"/><path d="M24 23h16m-16 7h10m-10 7h6" stroke="#146dda"/><path d="M33 45l2-8 17-17 6 6-17 17z" fill="#ff931e" stroke="#a74600"/><path d="M49 23l6 6" stroke="white"/>',
+ '<path d="M8 12h32q4 0 4 4v15q0 4-4 4H23L12 43v-8H8q-4 0-4-4V16q0-4 4-4Z" fill="white" stroke="#145dc0"/><path d="M12 20h23M12 26h13" stroke="#146dda"/><path d="M31 27h24q4 0 4 4v12q0 4-4 4h-3v7l-10-7H31q-4 0-4-4V31q0-4 4-4Z" fill="#ff8215" stroke="#db6200"/><path d="M35 37h.5m7 0h.5m7 0h.5" stroke="white" stroke-width="4"/>',
+ '<path d="M32 5L11 14v14q0 19 21 29 21-10 21-29V14Z" fill="#fff" stroke="#0956bd"/><path d="M32 11L17 18v10q0 14 15 22 15-8 15-22V18Z" fill="#0867d9"/><path d="M23 29l6 6 12-13" stroke="#fff" stroke-width="4"/><path d="M51 34l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#ff8a0a" stroke="white"/>'
+ ];
+ how.querySelectorAll('article').forEach((step,n)=>{
+ step.querySelector('svg').outerHTML='<svg class="nv-drawing" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="31" fill="'+(n===1?'#fff1df':'#e6f2ff')+'"/>'+drawings[n]+'</svg>';
+ });
+ const about=document.createElement('dialog');
+ about.className='nv-about';about.setAttribute('aria-labelledby','nv-about-title');
+ about.innerHTML=`<button type="button" class="nv-dismiss" aria-label="Fechar Sobre" autofocus>×</button>
+ <img src="/assets/qf-logo-20261013.webp" width="135" height="45" alt="Quem Faz Serviços">
+ <h2 id="nv-about-title">Sobre o Quem Faz Serviços</h2>
+ <p>O Quem Faz conecta quem precisa de um serviço a profissionais da região. Você pode pedir orçamentos para reparos, reformas, instalações, limpeza e outros serviços.</p>
+ <section>${icon('doc')}<div><strong>Para quem quer contratar</strong><p>Publicar um pedido é grátis. Até quatro profissionais podem entrar em contato. Compare preços, prazos e avaliações antes de escolher. Você só contrata se quiser.</p></div></section>
+ <section>${icon('tool')}<div><strong>Para quem oferece serviços</strong><p>Cadastre suas especialidades e a região onde atende para encontrar pedidos compatíveis. Consulte os planos e créditos na área profissional.</p></div></section>
+ <div class="nv-links"><button type="button" class="nv-orange" data-nv-how>Como funciona</button><a href="/para-profissionais/">Sou profissional →</a></div>`;
+ about.querySelector('.nv-dismiss').onclick=()=>about.close();
+ panel.append(about);
+ const style=document.createElement('style');
+ style.textContent=`
+ #app-shell .nv-home .qf-m3l-brand img{width:148px;height:auto;display:block}
+ #app-shell .nv-home .nv-how article{background:white;border:1px solid #dae8fa;border-radius:12px;padding:12px 14px;position:relative;font-size:13px;line-height:1.4;gap:12px}
+ #app-shell .nv-home .nv-how>div{gap:14px;margin:14px 0}
+ #app-shell .nv-home .nv-how sup{position:absolute;left:6px;top:6px;background:#074fab;color:white;font-size:11px;line-height:20px;text-align:center;padding:0;width:20px;height:20px}
+ #app-shell .nv-home .nv-how .nv-drawing{width:60px;height:60px;flex:none}
+ #app-shell .nv-home .nv-how b{font-size:15px}
+ #app-shell .nv-home .nv-about{position:fixed;inset:0;margin:auto;background:#fff;color:#102852;padding:24px;border:0;border-radius:18px;width:min(530px,94vw);max-height:88dvh;overflow:auto;box-shadow:0 20px 80px #00173344;text-align:left}
+ .nv-about::backdrop{background:#00173999}
+ .nv-about .nv-dismiss{position:absolute;right:12px;top:12px;border:0;background:#edf4ff;color:#123b80;border-radius:50%;font-size:24px;width:40px;height:40px;cursor:pointer}
+ #app-shell .nv-about h2{margin:12px 0 8px}
+ #app-shell .nv-about p{font-size:15px;line-height:1.5;color:#283e5c;margin:5px 0 14px}
+ .nv-about section{display:flex;gap:12px;padding-top:14px;border-top:1px solid #dae5f2}
+ .nv-about section svg{color:#065bc3;flex:none}
+ .nv-about section+section svg{color:#dc6100}
+ .nv-about .nv-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+ .nv-about .nv-links a{font-size:14px;color:#074fa8;font-weight:700}
+ @media(max-width:990px){#app-shell .nv-home .nv-how>div{grid-template-columns:1fr;gap:8px}#app-shell .nv-home .nv-how article{padding:10px 12px}#app-shell .nv-home .nv-how .nv-drawing{width:50px;height:50px}#app-shell .nv-home .nv-about{padding:18px}#app-shell .nv-home .qf-m3l-brand img{width:127px}}
+ `;
+ panel.append(style);
  menu.innerHTML='<a href="/">Início</a><a href="/servicos/">Categorias ⌄</a><button data-nv-how>Como funciona</button><a href="/para-profissionais/">Profissionais</a><button data-nv-about>Sobre</button><button data-action="landing-my-orders">Meus pedidos</button><button class="nv-orange" data-nv-order>'+icon('plus')+' Publicar pedido grátis</button>';
- root.querySelector('.qf-m3l-mobile-menu [data-desk-go]')?.setAttribute('data-nv-how','');
+ const mobileHow=root.querySelector('.qf-m3l-mobile-menu [data-desk-go]');
+ if(mobileHow){mobileHow.removeAttribute('data-desk-go');mobileHow.setAttribute('data-nv-how','');mobileHow.insertAdjacentHTML('afterend','<button type="button" data-nv-about>Sobre</button>')}
  if(!location.search&&(!location.hash||location.hash==='#/'))root.classList.add('nv-start');
  hero.before(panel);root.classList.add('nv-home');
  }
