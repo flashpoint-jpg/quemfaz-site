@@ -293,8 +293,8 @@
  const b=e.target.closest('[data-nv-service],[data-nv-order],[data-nv-how],[data-nv-about]');
  if(!b)return;
  e.preventDefault();
- if(b.hasAttribute('data-nv-how')){if(about.open)about.close();b.closest('details')?.removeAttribute('open');how.focus({preventScroll:true});return how.scrollIntoView({block:'center'})}
- if(b.hasAttribute('data-nv-about')){b.closest('details')?.removeAttribute('open');return about.showModal()}
+ if(b.hasAttribute('data-nv-how')){if(about.open)about.close();b.closest('.qf-m3l-mobile-menu')?.removeAttribute('open');how.focus({preventScroll:true});return how.scrollIntoView({block:'center'})}
+ if(b.hasAttribute('data-nv-about')){b.closest('.qf-m3l-mobile-menu')?.removeAttribute('open');return about.showModal()}
  if(b.dataset.nvService){service.value=b.dataset.nvService;service.focus();return}
  openOrder(service.value.trim(),place.value.trim())
  });
@@ -347,6 +347,9 @@
  if(mobileHow){mobileHow.removeAttribute('data-desk-go');mobileHow.setAttribute('data-nv-how','');mobileHow.insertAdjacentHTML('afterend','<button type="button" data-nv-about>Sobre</button>')}
  if(!location.search&&(!location.hash||location.hash==='#/'))root.classList.add('nv-start');
  hero.before(panel);root.classList.add('nv-home');
+ const info=new URLSearchParams(location.search).get('info');
+ if(info==='sobre')about.showModal();
+ if(info==='como')requestAnimationFrame(()=>how.scrollIntoView({block:'center'}));
  }
  function run(){mount();new MutationObserver(mount).observe(document.body,{childList:true,subtree:true})}
  const sheet=document.createElement('link');
@@ -354,3 +357,5 @@
  sheet.onload=()=>{if(document.body)run();else document.addEventListener('DOMContentLoaded',run,{once:true})};
  document.head.appendChild(sheet);
 })();
+
+;(()=>{const script=document.createElement('script');script.src='/qf-rodape-1812.js';document.head.append(script)})();
