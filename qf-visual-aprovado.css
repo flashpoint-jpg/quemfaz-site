@@ -221,3 +221,105 @@
  #app-shell .qf-m3l-catgrid {grid-template-columns:repeat(2,minmax(0,1fr))}
  #app-shell .qf-m3l-cats-head {align-items:start;flex-direction:column}
 }
+
+/* Padrão compacto — navegação, área pública e painéis */
+#app-shell:is([data-role], [data-route]) :is(.tabbar,.qf-app-header,.qf-home-nav){
+ background:#fff!important;color:#10284b!important;border:0!important;border-block:1px solid #dbe4ef!important;box-shadow:none!important
+}
+#app-shell[data-route] :is(.tabbar__brand,.qf-app-header) img.qf-approved-logo{
+ content:url("/assets/qf-logo-20261013.webp");width:124px!important;height:41px!important;object-fit:contain;filter:none!important
+}
+#app-shell[data-route] :is(.tabbar__item,.qf-home-nav>button,.qf-app-header button,.qf-app-header h1){color:#263954!important}
+#app-shell[data-route] :is(.tabbar__item.is-active,.tabbar__item:hover,.qf-home-nav>button[aria-current="page"]){color:#125dc8!important;background:#f0f6ff!important}
+#app-shell[data-route] .tabbar__item.is-active:before{background:#1764d8!important}
+#app-shell[data-route] :is(.tabbar__item,.qf-home-nav>button)>svg{width:19px!important;height:19px!important}
+#app-shell[data-route] .qf-m3l-header-in{padding-block:5px}
+#app-shell[data-route] .qf-m3l-brand img{width:132px}
+#app-shell[data-route] .qf-m3l-menu{font-size:14px}
+#app-shell .qf-m3l h1{font-size:clamp(26px,4vw,40px);line-height:1.14}
+#app-shell .qf-m3l-hero-in{padding-block:16px;gap:18px}
+#app-shell .qf-m3l-hero-in p{font-size:15px;line-height:1.45}
+#app-shell .qf-m3l h2,#app-shell #qf-pedido-facil .qf-home-problem-title{font-size:20px!important;line-height:1.25}
+#app-shell #qf-pedido-facil .qf-intent-choice{border-width:1px!important;min-height:0!important;padding:10px 12px!important;border-radius:10px!important}
+#app-shell #qf-pedido-facil :is(.qf-home-problem-icon,.qf-intent-choice__icon){width:36px!important;height:36px!important;box-shadow:none}
+#app-shell #qf-pedido-facil .qf-home-problem-sub{font-size:14px}
+#app-shell .view :is(.h1,.h2){font-size:clamp(19px,2vw,23px);line-height:1.25}
+#app-shell .view :is(.h3,.section-head h2){font-size:17px}
+#app-shell .view .card:not(.is-selected):not(.is-active){border-radius:11px;box-shadow:0 1px 3px #1231}
+#app-shell .view .btn,#app-shell #qf-pedido-facil .btn{border-radius:8px;box-shadow:none;font-size:14px;white-space:normal;max-width:100%}
+#app-shell .view .empty-state{padding:22px 12px}
+@media(min-width:768px){
+ #app-shell[data-route] .tabbar{height:54px!important;min-height:54px!important}
+ #app-shell[data-route] .tabbar__item{height:38px!important;min-height:38px!important;padding:6px 12px!important;font-size:13px!important}
+ #app-shell .view .btn:not(.btn--icon),#app-shell #qf-pedido-facil form.stack>.btn{width:fit-content;justify-self:start;min-height:36px;padding:8px 15px}
+ #app-shell .qf-m3l-cta-band{padding:16px 20px;margin-top:18px;border-radius:12px}
+ #app-shell .qf-m3l-cta-band .acts{min-width:0}
+ #app-shell .qf-m3l-cta-band .acts>*{min-height:38px;padding:8px 14px;font-size:14px}
+}
+#app-shell[data-route="profissional-home"] .view{gap:12px;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+#app-shell[data-route="profissional-home"] .view>*{grid-column:1/-1;min-width:0}
+#app-shell[data-route="profissional-home"] .view>.qf-prof-status{grid-area:1/1/2/2;padding:0!important;margin:0!important;height:auto;box-shadow:none!important;border:0!important;background:none!important}
+#app-shell[data-route="profissional-home"] .view>[data-qf-plantao-pro]{grid-area:1/2/2/3}
+#app-shell[data-route="profissional-home"] .view>[data-qf-refresh-pedidos]{grid-area:1/3/2/4;margin:0!important;max-width:230px;gap:3px!important}
+#app-shell :is([data-qf-plantao-pro],[data-qf-reload-pedidos]){width:fit-content!important;min-height:38px!important;height:auto!important;padding:8px 13px!important;font-size:13px!important;justify-self:start}
+#app-shell [data-qf-reload-msg]{font-size:11px}
+#app-shell .view .qf-prof-welcome__avatar{width:38px!important;height:38px!important}
+#app-shell .view .qf-prof-welcome__title{font-size:18px!important}
+#app-shell .view .qf-prof-estado{background:none!important;border:none!important;padding:2px 0!important;margin:0!important}
+#app-shell .view .qf-prof-estado .qf-prof-status__title{font-size:12px!important;color:#425775!important}
+#app-shell .view .qf-livre.qf-livre--banner{display:block!important;background:none!important;padding:0!important;box-shadow:none!important;border:none!important;margin:0!important}
+#app-shell .qf-livre .qf-plan-banner{display:flex;align-items:center;justify-content:space-between;background:#eaf3ff!important;box-shadow:none;border:0;padding:8px 14px;border-radius:9px;gap:8px}
+#app-shell .qf-plan-banner :is(.qf-plan-banner__tag,strong){display:none}
+#app-shell .qf-plan-banner .qf-plan-banner__txt{color:#124b9e;font-size:14px;font-weight:600}
+#app-shell .qf-plan-banner .qf-plan-banner__cta{color:#1053b8;background:none;padding:4px 0;font-size:13px;margin:0;white-space:nowrap}
+#app-shell .view .qf-atd-compact{border:1px solid #dce5ef!important;border-radius:9px!important;background:#fff!important;padding:10px 14px!important;margin:0!important}
+#app-shell .view .qf-pedidos-tabs{display:flex!important;gap:12px!important;border-bottom:1px solid #d9e2ed;margin:0 0 10px}
+#app-shell .view [data-qf-pedidos-tab]{display:flex!important;align-items:center;gap:6px!important;flex-wrap:wrap;min-width:0;min-height:42px!important;padding:7px!important;background:none!important;box-shadow:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;color:#314761!important}
+#app-shell .view [data-qf-pedidos-tab][aria-selected=true]{border-bottom-color:#1764d8!important;color:#125dc8!important}
+#app-shell .view [data-qf-pedidos-tab] .qf-pedidos-total{font-size:14px!important;line-height:1.3;color:inherit!important;margin:0}
+#app-shell .view [data-qf-pedidos-tab] :is(.qf-pedidos-sub,.qf-pedidos-dot){display:none}
+
+#app-shell .qf-livre:has(.qf-planos-destaque){min-width:0;border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#app-shell .qf-livre .qf-livre__headline{font-size:20px!important;line-height:1.25}
+#app-shell .qf-planos-destaque{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;min-width:0;width:100%;margin:16px 0}
+#app-shell .qf-planos-destaque .qf-plano-card{min-width:0;display:flex!important;flex-direction:column;align-items:flex-start!important;margin-top:0;gap:5px;padding:16px!important;background:white!important;border:1px solid #d6e0ec!important;box-shadow:none!important;border-radius:11px!important}
+#app-shell .qf-plano-card .qf-plano-card__badge{position:static!important;transform:none!important;background:#fff0dc;color:#894200;font-size:10px;white-space:normal;padding:3px 7px}
+#app-shell .qf-plano-card .qf-plano-card__badge--verde{background:#e5f6ee!important;color:#086744}
+#app-shell .qf-plano-card .qf-plano-card__preco{font-size:22px!important;line-height:1.3}
+#app-shell .qf-plano-card .qf-plano-card__preco small{font-size:12px}
+#app-shell .qf-plano-card .qf-plano-card__qtd{font-size:14px}
+#app-shell .qf-plano-card .qf-plano-card__un{font-size:13px;line-height:1.4}
+#app-shell .qf-plano-card .qf-plan-help-button{margin-top:auto;background:none;border:0;color:#155baa;min-height:34px;padding:4px 0;font-size:13px}
+#app-shell .qf-planos-destaque .qf-plano-card .btn{width:fit-content!important;align-self:flex-start;min-height:38px!important;font-size:13px!important;padding:8px 14px!important;box-shadow:none!important;margin:0}
+@media(min-width:900px){
+ #app-shell .qf-planos-destaque .qf-plano-card--top{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr auto!important;align-items:center!important;column-gap:14px}
+ #app-shell .qf-plano-card--top .qf-plano-card__badge{grid-column:1/-1;justify-self:start}
+ #app-shell .qf-plano-card--top .qf-plan-help-button{justify-self:start}
+}
+@media(max-width:899px){
+ #app-shell .qf-planos-destaque{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #app-shell .qf-planos-destaque .qf-plano-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:4px 8px;padding:12px!important}
+ #app-shell .qf-planos-destaque .qf-plano-card>span{grid-column:1/-1;justify-self:start}
+ #app-shell .qf-plano-card .qf-plan-help-button{justify-self:start;white-space:normal}
+ #app-shell .qf-planos-destaque .qf-plano-card .btn{max-width:46vw;min-height:44px!important;padding:7px 10px!important}
+}
+@media(max-width:767px){
+ #app-shell[data-route="profissional-home"] .view{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+ #app-shell[data-route="profissional-home"] .view>.qf-prof-status{grid-area:1/1/2/-1}
+ #app-shell[data-route="profissional-home"] .view>[data-qf-plantao-pro]{grid-area:2/1/3/2;align-self:start}
+ #app-shell[data-route="profissional-home"] .view>[data-qf-refresh-pedidos]{grid-area:2/2/3/3}
+ #app-shell .view :is([data-qf-plantao-pro],[data-qf-reload-pedidos]){padding:7px 10px!important;min-height:44px!important}
+ #app-shell .view .qf-pedidos-tabs{gap:2px!important}
+ #app-shell .qf-pedidos-total small{display:none}
+ #app-shell .qf-plan-banner .qf-plan-banner__txt{font-size:12px}
+ #app-shell[data-route] .qf-app-header img.qf-approved-logo{width:106px!important}
+ #app-shell .view .btn{min-height:44px}
+}
+
+#app-shell .qf-plano-card .qf-plano-card__badge{align-self:flex-start}
+#app-shell .qf-planos-destaque .qf-plano-card--top .btn{justify-self:end}
+#app-shell [data-qf-refresh-pedidos] [data-qf-reload-msg]{display:block;flex-basis:100%;white-space:normal}
+@media(max-width:360px){
+ #app-shell[data-route] .tabbar__item{font-size:10px!important;padding-inline:1px!important}
+ #app-shell[data-route] .tabbar__item>span{font-size:10px!important}
+}
