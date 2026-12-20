@@ -44,8 +44,8 @@ const entries = [
     ['diarista/guarulhos', 'limpeza-de-sofa/santo-andre']],
   ['pedreiro/guarulhos', 'Pedreiro em Guarulhos', 'obras e pequenos reparos',
     'Peça orçamento de pedreiro em Guarulhos para alvenaria, reboco ou pequenos reparos. Informe medidas e bairro e publique seu pedido grátis.',
-    'Como pedir orçamento de alvenaria ou reparo',
-    'Descreva se é uma parede nova, reboco solto ou acabamento de uma reforma. Indique a metragem aproximada, o bairro em Guarulhos, o acesso para materiais e quem ficará com a retirada do entulho. Peça que a proposta separe material e mão de obra.',
+    'Como pedir orçamento para um pequeno reparo em Guarulhos?',
+    'Diga o que precisa consertar, onde fica o imóvel e se já tem o material. Por exemplo, “Preciso trocar três pisos soltos na cozinha, no Jardim Maia. Já tenho as peças de reposição”. Para comparar orçamentos, pergunte se o valor inclui deslocamento, argamassa e retirada do entulho. Se tiver urgência, informe até quando precisa do serviço e confirme a disponibilidade com o pedreiro.',
     ['eletricista/guarulhos', 'encanador']],
   ['eletricista/santo-andre', 'Eletricista em Santo André', 'orçamento grátis em minutos — chuveiro, tomadas e disjuntor',
     'Precisa de eletricista em Santo André? Descreva chuveiro, tomadas ou disjuntor e publique grátis em minutos. Até 4 profissionais, contato protegido.',
@@ -306,12 +306,12 @@ if (!sitemap.has(aboutUrl)) {
 /* Ajuste de snippets após a auditoria do Search Console: títulos curtos e descrições claras. */
 const searchSnippetFixes = {
   '/': {
-    title: 'Quem Faz Serviços | Peça orçamentos grátis na sua região',
-    description: 'Precisa de eletricista, diarista ou encanador? Descreva o serviço e informe seu CEP. Publique grátis e receba até 4 contatos pelo WhatsApp.'
+    title: 'Quem Faz Serviços | Peça grátis e receba até 4 contatos',
+    description: 'Procura um profissional perto de você? Informe o CEP e descreva o serviço. Até 4 profissionais podem chamar você no WhatsApp para combinar o orçamento.'
   },
   '/servicos/': {
-    title: 'Serviços perto de você | Orçamento grátis no Quem Faz',
-    description: 'Escolha o serviço, informe sua cidade e peça orçamento grátis. Encontre profissionais para limpeza, montagem de móveis, reformas e reparos.'
+    title: 'Quem faz esse serviço? Encontre profissionais por categoria',
+    description: 'Escolha entre diarista, eletricista, montador de móveis e outros profissionais. Consulte os serviços na sua cidade e peça orçamento grátis.'
   },
   '/servicos/eletricista/santo-andre/': {
     title: 'Eletricista em Santo André | Peça orçamento grátis',
@@ -322,8 +322,8 @@ const searchSnippetFixes = {
     description: 'Vai instalar um fogão ou aquecedor em Guarulhos? Informe o equipamento, o tipo de gás e o CEP para pedir orçamento grátis a um gasista.'
   },
   '/servicos/pedreiro/guarulhos/': {
-    title: 'Pedreiro em Guarulhos | Orçamento grátis para sua obra',
-    description: 'Precisa de reboco, alvenaria ou pequenos reparos em Guarulhos? Informe o bairro e as medidas da área para pedir orçamento grátis a um pedreiro.'
+    title: 'Pedreiro para pequenos reparos em Guarulhos | Orçamento grátis',
+    description: 'Precisa trocar pisos, refazer o reboco ou consertar uma parede em Guarulhos? Informe o bairro e peça orçamento grátis para o reparo.'
   },
   '/servicos/montador-de-moveis/santo-andre/': {
     title: 'Montador de móveis em Santo André | Orçamento grátis',
