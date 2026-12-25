@@ -337,6 +337,18 @@ const searchSnippetFixes = {
     title: 'Manutenção de bicicleta em Suzano | Orçamento grátis',
     description: 'Peça orçamento grátis para revisão de bicicleta em Suzano. Informe o modelo da bike e se precisa ajustar freios, regular marchas ou trocar peças.'
   },
+  '/servicos/manutencao-de-bicicleta/sao-paulo/': {
+    title: 'Manutenção de bicicleta em São Paulo | Orçamento grátis',
+    description: 'Revisão, ajuste de marchas e freios ou troca de peças em São Paulo: informe modelo da bike, bairro e CEP e peça orçamento grátis.'
+  },
+  '/servicos/diarista/santo-andre/': {
+    title: 'Diarista em Santo André | Faxina com orçamento grátis',
+    description: 'Precisa de diarista em Santo André? Informe os cômodos, a frequência da faxina e o bairro. Publique grátis e compare propostas.'
+  },
+  '/servicos/diarista/guarulhos/': {
+    title: 'Diarista em Guarulhos | Faxina com orçamento grátis',
+    description: 'Procura diarista em Guarulhos? Descreva os cômodos, o tipo de faxina e o bairro. Publique seu pedido grátis e compare propostas.'
+  },
   '/para-profissionais/limpeza-de-sofa/': {
     title: 'Cadastro de profissional de limpeza de sofá | Quem Faz',
     description: 'Trabalha com limpeza de sofá? Cadastre seu perfil no Quem Faz e consulte oportunidades conforme a cidade e a disponibilidade local.'

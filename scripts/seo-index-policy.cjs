@@ -11,7 +11,10 @@ const localPriorities = {
   osasco: ['eletricista', 'encanador'],
   suzano: ['eletricista', 'pedreiro', 'manutencao-de-bicicleta'],
   guarulhos: ['eletricista', 'encanador', 'diarista', 'pintor', 'pedreiro', 'montador-de-moveis', 'desentupidor', 'ar-condicionado', 'gasista'],
-  'sao-paulo': ['eletricista', 'encanador', 'diarista', 'pintor', 'pedreiro', 'montador-de-moveis', 'limpeza-de-estofados-e-tapetes', 'faxina-pos-obra', 'gasista']
+  // manutencao-de-bicicleta: cobertura real confirmada em data/seo-coverage-205.json
+  // (cat_custom_manutencao_de_bicicleta_1iqs5k7 em São Paulo, consultado 16/12/2026)
+  // e impressões no Search Console em 25/12/2026 (posição 13,9 em noindex).
+  'sao-paulo': ['eletricista', 'encanador', 'diarista', 'pintor', 'pedreiro', 'montador-de-moveis', 'limpeza-de-estofados-e-tapetes', 'faxina-pos-obra', 'gasista', 'manutencao-de-bicicleta']
 };
 
 // Segmentação conferida em 14/11/2026: grupo Limpeza de Sofá e Estofados,

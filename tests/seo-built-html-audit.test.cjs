@@ -53,7 +53,8 @@ test('SEO release: the local sitemap contains a curated list, with legacy URLs k
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'seo-205-manifest.json'),'utf8'));
  const local=manifest.pages.filter(page=>page.service&&page.city);
  const indexed=local.filter(page=>page.index);
- assert.ok(indexed.length>=30&&indexed.length<=60,indexed.length);
+ // 61 desde 25/12/2026: manutencao-de-bicicleta/sao-paulo promovida com cobertura real.
+ assert.ok(indexed.length>=30&&indexed.length<=61,indexed.length);
  for(const page of manifest.pages){
   assert.equal(locs.includes(origin+page.url),page.index,page.url);
   if(!page.index) assert.match(readUrl(origin+page.url).split('</head>')[0],/<meta name="robots" content="noindex,follow">/i,page.url);

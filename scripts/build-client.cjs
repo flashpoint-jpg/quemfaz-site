@@ -391,4 +391,6 @@ require('./seo-tecnico-final.cjs');
 // Confira somente depois de todas as gerações e reescritas de SEO.
 require('./seo-ai-discovery.cjs');
 require('./seo-organic-stage2.cjs');
+// Auditoria Search Console 25/12/2026: conteúdo local e links da home.
+require('./seo-search-console-25dez.cjs');
 require('./check-sitemap.cjs');
