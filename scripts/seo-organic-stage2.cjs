@@ -385,7 +385,6 @@ const searchSnippetFixes = {
   '/servicos/eletricista/guarulhos/': { title: 'Eletricista em Guarulhos | Reparos e instalações' },
   '/servicos/encanador/': { title: 'Encanador: vazamentos e reparos | Quem Faz' },
   '/servicos/montador-de-moveis/': { title: 'Montador de móveis | Montagem e desmontagem' },
-  '/servicos/limpeza-de-estofados-e-tapetes/': { title: 'Limpeza de estofados, sofás e tapetes | Quem Faz' },
   '/servicos/limpeza-de-estofados-e-tapetes/abc/': { title: 'Limpeza de estofados no ABC Paulista | Quem Faz' },
   '/servicos/eletricista/abc/': { title: 'Eletricista no ABC Paulista | Reparos e instalações' },
   '/servicos/encanador/abc/': { title: 'Encanador no ABC Paulista | Vazamentos e reparos' },
@@ -393,8 +392,6 @@ const searchSnippetFixes = {
   '/servicos/marido-de-aluguel/abc/': { title: 'Marido de aluguel no ABC | Pequenos reparos' },
   '/servicos/montador-de-moveis/abc/': { title: 'Montador de móveis no ABC Paulista | Quem Faz' },
   '/servicos/montador-de-moveis/sao-bernardo-do-campo/': { title: 'Montador de móveis em São Bernardo do Campo | Quem Faz' },
-  '/servicos/limpeza-de-sofa/santo-andre/': { title: 'Limpeza de sofá em Santo André | Higienização' },
-  '/servicos/limpeza-de-sofa/sao-bernardo-do-campo/': { title: 'Limpeza de sofá em São Bernardo do Campo | Quem Faz' },
   '/servicos/limpeza-de-sofa/sao-paulo/': { title: 'Limpeza de sofá em São Paulo | Higienização' },
   '/para-profissionais/': {
     description: 'Cadastre seu perfil no Quem Faz e consulte oportunidades para sua especialidade. A disponibilidade varia por cidade e serviço.'
