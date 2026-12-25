@@ -4,7 +4,7 @@
  body.seo-directory footer.seo-footer.qfc-foot,#app-shell .nv-home footer.qfc-foot{background:#032452;color:#fff;padding:26px 0 16px;text-align:left;font:14px/1.45 Arial,sans-serif}
  .qfc-foot *{box-sizing:border-box}
  .qfc-foot .qfc-inner{width:min(94%,1320px);margin:auto}
- .qfc-foot .qfc-cols{display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:4%;align-items:start}
+ .qfc-foot .qfc-cols{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:4%;align-items:start}
  .qfc-foot .qfc-logo{width:154px;height:auto;display:block;margin:-5px 0 6px}
  .qfc-foot .qfc-brand p{color:#ebf3ff;font-size:14px;max-width:240px;line-height:1.45;margin:5px 0 10px}
  .qfc-foot .qfc-net{display:flex;align-items:center;gap:12px}
@@ -45,7 +45,8 @@
  foot.innerHTML=`<div class="qfc-inner"><div class="qfc-cols"><div class="qfc-brand"><img class="qfc-logo" src="/assets/qf-logo-branco-20261014.webp" alt="Quem Faz Serviços"><p>Conectando você a profissionais da sua região.</p><div class="qfc-net"></div></div>
  <details><summary>Clientes</summary><a href="/?info=como" ${home?'data-nv-how':''}>Como funciona</a><a href="/#/cliente/pedidos" ${home?'data-action="landing-my-orders"':''}>Meus pedidos</a><a href="/?pedido=1#/auth/cliente/cadastro" ${home?'data-nv-order':''}>Publicar pedido</a></details>
  <details><summary>Profissionais</summary><a href="/para-profissionais/">Área profissional</a><a href="/#/como-funciona">Planos e créditos</a><a href="https://play.google.com/store/apps/details?id=br.app.quemfaz">Baixar o app</a></details>
- <details><summary>Ajuda</summary><a href="https://wa.me/5535998845703">Contato</a><a href="/#/como-funciona">Dúvidas frequentes</a><a href="/?info=sobre" ${home?'data-nv-about':''}>Sobre o Quem Faz</a></details></div>
+ <details><summary>Ajuda</summary><a href="https://wa.me/5535998845703">Contato</a><a href="/#/como-funciona">Dúvidas frequentes</a><a href="/?info=sobre" ${home?'data-nv-about':''}>Sobre o Quem Faz</a></details>
+ <details data-qf-seo-25dez><summary>Serviços mais pedidos</summary><a href="/servicos/eletricista/santo-andre/">Eletricista em Santo André</a><a href="/servicos/pedreiro/guarulhos/">Pedreiro em Guarulhos</a><a href="/servicos/diarista/santo-andre/">Diarista em Santo André</a><a href="/servicos/diarista/guarulhos/">Diarista em Guarulhos</a><a href="/servicos/manutencao-de-bicicleta/suzano/">Manutenção de bicicleta em Suzano</a><a href="/servicos/manutencao-de-bicicleta/sao-paulo/">Manutenção de bicicleta em São Paulo</a><a href="/servicos/">Todos os serviços</a><a href="/servicos/cidades/santo-andre/">Serviços em Santo André</a><a href="/servicos/cidades/guarulhos/">Serviços em Guarulhos</a><a href="/servicos/cidades/sao-bernardo-do-campo/">Serviços em São Bernardo do Campo</a><a href="/servicos/cidades/sao-paulo/">Serviços em São Paulo</a><a href="/servicos/cidades/suzano/">Serviços em Suzano</a></details></div>
  <div class="qfc-legal"><span>© ${new Date().getFullYear()} Quem Faz Serviços</span><a href="/privacidade/">Privacidade</a><a href="/excluir-conta/">Excluir conta</a></div></div>`;
  social.forEach(a=>{
   const ig=a.href.includes('instagram.com');

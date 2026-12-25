@@ -146,6 +146,7 @@ if (!home.includes('data-qf-seo-25dez')) {
   if (!home.includes(marker)) throw new Error('Rodapé da home não encontrado para links SEO');
   home = home.replace(marker, nav + marker);
   fs.writeFileSync(homeFile, home);
+  // Rodapé renderizado: qf-rodape-1812.js traz a mesma coluna de links.
 }
 
 console.log('SEO 25/12: ' + Object.keys(pages).length + ' páginas locais reforçadas e links da home publicados.');
