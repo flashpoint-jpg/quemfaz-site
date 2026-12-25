@@ -349,6 +349,34 @@ const searchSnippetFixes = {
     title: 'Diarista em Guarulhos | Faxina com orçamento grátis',
     description: 'Procura diarista em Guarulhos? Descreva os cômodos, o tipo de faxina e o bairro. Publique seu pedido grátis e compare propostas.'
   },
+  '/servicos/diarista/': {
+    title: 'Diarista perto de você | Publique seu pedido grátis',
+    description: 'Precisa de diarista para faxina de rotina, pesada ou mudança? Informe cidade e CEP, publique seu pedido grátis e compare propostas.'
+  },
+  '/servicos/diarista/sao-paulo/': {
+    title: 'Diarista em São Paulo | Publique seu pedido grátis',
+    description: 'Procura diarista em São Paulo? Informe bairro, cômodos e frequência da faxina. Publique seu pedido grátis e compare propostas.'
+  },
+  '/servicos/limpeza-de-sofa/': {
+    title: 'Limpeza e higienização de sofá | Pedido grátis',
+    description: 'Higienização de sofá de tecido, retrátil ou de canto: informe lugares, tecido e CEP. Publique seu pedido grátis e compare propostas.'
+  },
+  '/servicos/limpeza-de-sofa/sao-bernardo-do-campo/': {
+    title: 'Limpeza de sofá em São Bernardo | Pedido grátis',
+    description: 'Higienização de sofá em São Bernardo do Campo: informe lugares, tecido, manchas e bairro. Publique seu pedido grátis e compare propostas.'
+  },
+  '/servicos/limpeza-de-sofa/santo-andre/': {
+    title: 'Limpeza de sofá em Santo André | Pedido grátis',
+    description: 'Higienização de sofá em Santo André: informe lugares, tecido, manchas e bairro. Publique seu pedido grátis e compare propostas.'
+  },
+  '/servicos/limpeza-de-sofa/maua/': {
+    title: 'Limpeza de sofá em Mauá | Publique pedido grátis',
+    description: 'Higienização de sofá em Mauá: informe lugares, tecido, manchas e bairro. Publique seu pedido grátis e compare propostas.'
+  },
+  '/servicos/limpeza-de-estofados-e-tapetes/': {
+    title: 'Higienização de estofados e tapetes | Pedido grátis',
+    description: 'Limpeza de poltronas, cadeiras, colchões e tapetes: informe peças, medidas e CEP. Publique seu pedido grátis e compare propostas.'
+  },
   '/para-profissionais/limpeza-de-sofa/': {
     title: 'Cadastro de profissional de limpeza de sofá | Quem Faz',
     description: 'Trabalha com limpeza de sofá? Cadastre seu perfil no Quem Faz e consulte oportunidades conforme a cidade e a disponibilidade local.'

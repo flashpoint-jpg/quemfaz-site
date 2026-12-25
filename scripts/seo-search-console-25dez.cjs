@@ -79,6 +79,83 @@ const pages = {
       ['Vocês atendem bicicleta elétrica?', 'Informe no pedido se o serviço é mecânico ou envolve a assistência elétrica, para receber proposta de quem trabalha com o seu tipo de bicicleta.'],
       ['Preciso levar a bicicleta ou atendem no local?', 'Depende da proposta. Diga no pedido se precisa de atendimento no local ou retirada, e confirme antes de fechar.']
     ]
+  },
+  'limpeza-de-sofa/sao-bernardo-do-campo': {
+    name: 'Limpeza e higienização de sofá em São Bernardo do Campo',
+    local: 'Higienização de sofá em São Bernardo do Campo é pedida em bairros como Centro, Rudge Ramos, Paulicéia, Baeta Neves, Assunção e Jordanópolis. Informe o bairro e o CEP: o atendimento é no local e o acesso ao prédio ou casa entra na proposta.',
+    types: ['Higienização de sofá retrátil e de canto', 'Limpeza de sofá de tecido, suede e linho', 'Remoção de manchas, odor e pelos de animais', 'Higienização de poltronas e cadeiras estofadas', 'Limpeza de colchão e tapete no mesmo pedido'],
+    example: 'Exemplo de pedido bem descrito: “Sofá retrátil de 3 lugares no Rudge Ramos, São Bernardo. Tecido suede, manchas de uso e odor de cachorro. Quero higienização completa.” Lugares, tecido, manchas e bairro permitem orçar sem visita prévia.',
+    faq: [
+      ['Como pedir higienização de sofá em São Bernardo do Campo?', 'Informe número de lugares, tecido, manchas e bairro. Publique o pedido grátis e compare propostas de limpeza de sofá na cidade.'],
+      ['Quanto tempo leva para secar?', 'Depende do tecido e da ventilação do ambiente. Pergunte na proposta a previsão de secagem e quando o sofá poderá ser usado.'],
+      ['Limpeza e higienização de sofá são a mesma coisa?', 'Na prática, os pedidos usam os dois termos para lavagem profunda do estofado. Descreva manchas, odor e tecido para a proposta cobrir o que você precisa.']
+    ]
+  },
+  'limpeza-de-sofa/santo-andre': {
+    name: 'Limpeza e higienização de sofá em Santo André',
+    local: 'Pedidos de higienização de sofá em Santo André vêm de bairros como Centro, Vila Assunção, Jardim, Campestre, Utinga e Santa Terezinha. Informe bairro, andar e se há elevador: os equipamentos sobem para o atendimento no local.',
+    types: ['Higienização de sofá de tecido e suede', 'Limpeza de sofá retrátil e chaise', 'Tratamento de manchas e odor', 'Higienização de poltronas, puffs e cadeiras', 'Limpeza de tapetes e colchões'],
+    example: 'Exemplo de pedido bem descrito: “Sofá de 2 lugares em tecido no Campestre, Santo André, apartamento com elevador. Manchas antigas no assento.” Tecido, lugares e acesso definem a proposta.',
+    faq: [
+      ['Como pedir limpeza de sofá em Santo André?', 'Descreva o sofá, o tecido, as manchas e o bairro. Publique grátis e compare propostas de higienização em Santo André.'],
+      ['Preciso tirar o sofá de casa?', 'Não: a higienização costuma ser feita no local. Informe acesso, andar e espaço para os equipamentos.'],
+      ['O preço é por sofá ou por lugar?', 'Varia por profissional. Informe lugares e medidas no pedido e confirme na proposta se o valor cobre a peça toda.']
+    ]
+  },
+  'limpeza-de-sofa/maua': {
+    name: 'Limpeza e higienização de sofá em Mauá',
+    local: 'Higienização de sofá em Mauá é pedida em bairros como Centro, Vila Bocaina, Jardim Zaíra, Parque São Vicente e Vila Assis Brasil. Informe o bairro e o CEP para receber propostas de quem atende sua região.',
+    types: ['Lavagem e higienização de sofá de tecido', 'Limpeza de sofá retrátil e de canto', 'Remoção de odor, pelos e manchas', 'Higienização de poltronas e cadeiras estofadas', 'Limpeza de colchão no mesmo atendimento'],
+    example: 'Exemplo de pedido bem descrito: “Sofá de canto de 5 lugares no Jardim Zaíra, Mauá. Quero higienização completa antes da mudança.” Lugares, formato e prazo ajudam a comparar propostas.',
+    faq: [
+      ['Como pedir higienização de sofá em Mauá?', 'Informe lugares, tecido, manchas e bairro. Publique o pedido grátis e compare propostas.'],
+      ['Atendem em apartamento?', 'Informe andar, elevador e horários permitidos pelo condomínio para o profissional confirmar o atendimento.'],
+      ['Posso incluir colchão e tapete?', 'Sim: liste cada peça no pedido para a proposta vir com o conjunto completo.']
+    ]
+  },
+  'diarista/sao-paulo': {
+    name: 'Diarista em São Paulo',
+    local: 'Em São Paulo, pedidos de diarista vêm de todas as zonas da capital. Informe bairro e CEP do imóvel: a distância define disponibilidade e valor da diária. Em prédios, confirme se a portaria exige cadastro prévio.',
+    types: ['Faxina de rotina semanal ou quinzenal', 'Faxina pesada e de primeira vez', 'Limpeza para mudança ou entrega de imóvel', 'Organização e limpeza interna de armários', 'Passadoria combinada com a diária'],
+    example: 'Exemplo de pedido bem descrito: “Apartamento de 2 quartos na Vila Mariana, São Paulo, faxina quinzenal. Produtos já tenho em casa; prioridade cozinha e banheiros.” Bairro, tamanho e frequência definem a diária.',
+    faq: [
+      ['Como contratar diarista em São Paulo pelo Quem Faz?', 'Informe cômodos, tipo de faxina, frequência e bairro. Publique grátis e compare propostas de diaristas da sua região.'],
+      ['Por que o CEP importa em São Paulo?', 'A capital é grande: bairro e CEP ajudam a receber propostas de quem atende perto do imóvel.'],
+      ['Preciso fornecer produtos de limpeza?', 'Combine antes e informe no pedido o que já tem em casa.']
+    ]
+  },
+  'diarista': {
+    name: 'Diarista perto de você',
+    local: 'Publique seu pedido de diarista informando cidade, bairro e CEP do imóvel. Atendemos pedidos no ABC Paulista, Guarulhos, São Paulo e outras regiões com profissionais cadastrados: a cobertura é confirmada pelo CEP no formulário.',
+    types: ['Faxina de rotina em casa ou apartamento', 'Faxina pesada e pós-obra leve', 'Limpeza para mudança ou entrega das chaves', 'Organização e limpeza interna de armários', 'Passadoria combinada com a diária'],
+    example: 'Exemplo de pedido bem descrito: “Apartamento de 3 quartos, faxina semanal às quintas, produtos em casa, prioridade cozinha e banheiros.” Cidade, tamanho, frequência e materiais definem a diária.',
+    faq: [
+      ['Como contratar uma diarista pelo Quem Faz?', 'Descreva o imóvel, o tipo de faxina, a frequência e o CEP. Publique o pedido grátis e compare as propostas recebidas.'],
+      ['Em quais cidades há diarista?', 'Há profissionais cadastrados no ABC, Guarulhos, São Paulo e outras regiões. Informe o CEP no pedido para confirmar a cobertura do seu endereço.'],
+      ['Faxina comum ou pesada: qual pedir?', 'Rotina de manutenção é faxina comum. Primeira vez, pós-obra ou mudança pedem faxina pesada: descreva o estado do imóvel.']
+    ]
+  },
+  'limpeza-de-sofa': {
+    name: 'Limpeza e higienização de sofá',
+    local: 'Peça limpeza e higienização de sofá informando cidade, bairro e CEP. Há atendimento no ABC Paulista, São Paulo e regiões com profissionais cadastrados; a cobertura do seu endereço é confirmada pelo CEP no formulário.',
+    types: ['Higienização de sofá de tecido, suede e linho', 'Limpeza de sofá retrátil, de canto e chaise', 'Remoção de manchas, odor e pelos de animais', 'Higienização de poltronas e cadeiras estofadas', 'Limpeza de colchões e tapetes'],
+    example: 'Exemplo de pedido bem descrito: “Sofá retrátil de 3 lugares, tecido suede, manchas de uso. Quero higienização completa no local.” Lugares, tecido e manchas permitem orçar sem visita prévia.',
+    faq: [
+      ['Como pedir higienização de sofá pelo Quem Faz?', 'Informe lugares, tecido, manchas, cidade e CEP. Publique o pedido grátis e compare propostas.'],
+      ['Limpeza de sofá e higienização são o mesmo serviço?', 'Os dois termos descrevem a lavagem profunda do estofado. Detalhe manchas, odor e tecido para a proposta cobrir o necessário.'],
+      ['O atendimento é no local?', 'Em geral sim, com equipamentos levados ao imóvel. Informe acesso, andar e elevador no pedido.']
+    ]
+  },
+  'limpeza-de-estofados-e-tapetes': {
+    name: 'Higienização de estofados e tapetes',
+    local: 'Higienização de estofados e tapetes para poltronas, cadeiras, sofás, colchões e tapetes, com atendimento conforme a cobertura do CEP. Informe cidade e bairro para receber propostas da sua região.',
+    types: ['Higienização de poltronas e cadeiras estofadas', 'Lavagem de tapetes e carpetes', 'Limpeza de colchões e cabeceiras', 'Higienização de sofás de tecido', 'Remoção de odor e pelos de animais'],
+    example: 'Exemplo de pedido bem descrito: “4 cadeiras estofadas e um tapete de 2 m × 3 m, quero higienização no local.” Quantidade, medidas e material definem a proposta.',
+    faq: [
+      ['Como pedir higienização de estofados?', 'Liste as peças, quantidades, medidas e material, com cidade e CEP. Publique grátis e compare propostas.'],
+      ['Tapete é lavado no local ou retirado?', 'Depende do profissional e do tamanho. Pergunte na proposta se inclui retirada e entrega.'],
+      ['Posso juntar sofá, colchão e tapete?', 'Sim: liste todas as peças no mesmo pedido para orçar o conjunto.']
+    ]
   }
 };
 
@@ -104,6 +181,8 @@ for (const [slug, page] of Object.entries(pages)) {
     '<h3>Perguntas frequentes</h3>' +
     page.faq.map(([q, a]) => '<h4>' + escape(q) + '</h4><p>' + escape(a) + '</p>').join('') +
     '<p><a href="#pedido">Publicar pedido grátis</a></p></section>';
+  // CTA com intenção de pedido, igual nas páginas alvo e hubs.
+  html = html.replaceAll('Pedir orçamento grátis', 'Publicar pedido grátis');
   if (!html.includes('<article class="seo-content">')) throw new Error('Estrutura ausente: ' + url);
   html = html.replace('<article class="seo-content">', '<article class="seo-content">' + section);
   // FAQ entra no mesmo @graph existente (um único bloco ld+json por página).
@@ -126,6 +205,8 @@ const homeLinks = [
   ['/servicos/diarista/guarulhos/', 'Diarista em Guarulhos'],
   ['/servicos/manutencao-de-bicicleta/suzano/', 'Manutenção de bicicleta em Suzano'],
   ['/servicos/manutencao-de-bicicleta/sao-paulo/', 'Manutenção de bicicleta em São Paulo'],
+  ['/servicos/limpeza-de-sofa/sao-bernardo-do-campo/', 'Limpeza de sofá em São Bernardo do Campo'],
+  ['/servicos/diarista/', 'Diarista perto de você'],
   ['/servicos/', 'Todos os serviços'],
   ['/servicos/cidades/santo-andre/', 'Serviços em Santo André'],
   ['/servicos/cidades/guarulhos/', 'Serviços em Guarulhos'],
