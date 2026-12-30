@@ -257,9 +257,9 @@
  <h1>Encontre quem faz<br>o serviço que você <em>precisa.</em></h1>
  <p>Reformas, instalações, limpeza, pintura e muito mais. Publique seu pedido grátis e receba propostas de profissionais da sua região.</p>
  <form class="nv-search">
- <label>${icon('search')}<span>O que você precisa?<input type="search" required maxlength="100" list="nv-list" placeholder="Ex.: pintura, elétrica"></span></label>
+ <label>${icon('search')}<span>O que você precisa?<input type="search" required maxlength="100" placeholder="Ex.: pintura, elétrica"></span></label>
  <label>${icon('pin')}<span>Seu bairro ou cidade<input type="text" maxlength="80" placeholder="Ex.: Santo André, SP"></span></label>
- <button class="nv-orange">${icon('search')} Buscar profissionais</button></form><datalist id="nv-list"></datalist>
+ <button class="nv-orange">${icon('search')} Buscar profissionais</button></form>
  <div class="nv-pop">Popular: ${['Pintura','Limpeza','Reforma','Eletricista','Encanador','Montagem de móveis'].map(s=>'<button type="button" data-nv-service="'+s+'">'+s+'</button>').join('')}</div>
  <div class="nv-benefits">${benefits.map(([i,t,s])=>'<div>'+icon(i)+'<span><b>'+t+'</b>'+s+'</span></div>').join('')}</div></div>
  <div class="nv-art"><div class="nv-image" role="img" aria-label="Equipe de pintura, manutenção e limpeza"></div>
@@ -288,8 +288,7 @@
  input.scrollIntoView({block:'center'});input.focus({preventScroll:true});
  }
  panel.querySelector('form').onsubmit=e=>{e.preventDefault();openOrder(service.value.trim(),place.value.trim())};
- service.onfocus=()=>{const list=panel.querySelector('datalist');if(list.childElementCount)return;root.querySelectorAll('#home-service option').forEach(opt=>{if(opt.value)list.append(new Option(opt.textContent,opt.textContent))})};
- root.addEventListener('click',e=>{
+  root.addEventListener('click',e=>{
  const b=e.target.closest('[data-nv-service],[data-nv-order],[data-nv-how],[data-nv-about]');
  if(!b)return;
  e.preventDefault();

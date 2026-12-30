@@ -52,7 +52,7 @@ html = html
   .replace("['ABC Paulista', 'abc-cidade'", "['Encanador em São Bernardo', 'abc-cidade'")
   .replace("Encontre profissionais da região para serviços residenciais e comerciais.</p>", "Precisa de uma faxina no ABC? Veja como pedir orçamento de <a href=\"/servicos/diarista/santo-andre/\">diarista em Santo André</a>.</p>");
 // Atualiza os arquivos de cobertura também nos navegadores que já visitaram a home.
-html=html.replaceAll('qf-home-refresh.css?v=12.3.2','qf-home-refresh.css?v=20261105-alinhamento2').replaceAll('qf-mapa-regioes.js?v=12.3.2','qf-mapa-regioes.js?v=20261105-alinhamento2');
+html=html.replaceAll('qf-home-refresh.css?v=12.3.2','qf-home-refresh.css?v=20261105-alinhamento2').replaceAll('qf-mapa-regioes.js?v=12.3.2','qf-mapa-regioes.js?v=20261230-busca');
 // Textos públicos alinhados ao fluxo atual; remove benefícios descontinuados.
 html=html.replaceAll(",'Calculadora para ter ideia do preço antes de pedir'",'')
  .replaceAll('Pedir é grátis. Acesso por telefone e senha','Publique seu pedido grátis e acompanhe em Meus pedidos')
